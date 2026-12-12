@@ -1,0 +1,46 @@
+graph LR
+  linkStyle default fill:#ffffff
+
+  subgraph diagram ["Container View: Система заказов"]
+    style diagram fill:#ffffff,stroke:#ffffff
+
+    1["<div style='font-weight: bold'>Клиент</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Оформляет и отслеживает<br />заказы</div>"]
+    style 1 fill:#ffffff,stroke:#444444,color:#444444
+    2["<div style='font-weight: bold'>Оператор поддержки</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Сопровождает заказы</div>"]
+    style 2 fill:#ffffff,stroke:#444444,color:#444444
+    15("<div style='font-weight: bold'>Платёжный шлюз</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Приём оплаты</div>")
+    style 15 fill:#999999,stroke:#6b6b6b,color:#ffffff
+    16("<div style='font-weight: bold'>Склад (WMS)</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Резерв и остатки</div>")
+    style 16 fill:#999999,stroke:#6b6b6b,color:#ffffff
+    17("<div style='font-weight: bold'>Служба доставки</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Создание отгрузки</div>")
+    style 17 fill:#999999,stroke:#6b6b6b,color:#ffffff
+    18("<div style='font-weight: bold'>Сервис уведомлений</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>SMS, email, push</div>")
+    style 18 fill:#999999,stroke:#6b6b6b,color:#ffffff
+
+    subgraph 3 ["Система заказов"]
+      style 3 fill:#ffffff,stroke:#444444,color:#444444
+
+      12[("<div style='font-weight: bold'>PostgreSQL</div><div style='font-size: 70%; margin-top: 0px'>[Container: PostgreSQL]</div><div style='font-size: 80%; margin-top:10px'>Заказы и статусы</div>")]
+      style 12 fill:#ffffff,stroke:#444444,color:#444444
+      13[("<div style='font-weight: bold'>Redis</div><div style='font-size: 70%; margin-top: 0px'>[Container: Redis]</div><div style='font-size: 80%; margin-top:10px'>Кэш статуса заказа</div>")]
+      style 13 fill:#ffffff,stroke:#444444,color:#444444
+      14["<div style='font-weight: bold'>Kafka</div><div style='font-size: 70%; margin-top: 0px'>[Container: Apache Kafka]</div><div style='font-size: 80%; margin-top:10px'>События заказа</div>"]
+      style 14 fill:#ffffff,stroke:#444444,color:#444444
+      4("<div style='font-weight: bold'>Веб-приложение</div><div style='font-size: 70%; margin-top: 0px'>[Container: HTTPS]</div><div style='font-size: 80%; margin-top:10px'>UI для клиента и поддержки</div>")
+      style 4 fill:#ffffff,stroke:#444444,color:#444444
+      5("<div style='font-weight: bold'>Order API</div><div style='font-size: 70%; margin-top: 0px'>[Container: Spring Boot]</div><div style='font-size: 80%; margin-top:10px'>Сценарии заказа</div>")
+      style 5 fill:#ffffff,stroke:#444444,color:#444444
+    end
+
+    1-. "<div>Оформляет и просматривает<br />заказы</div><div style='font-size: 70%'>[HTTPS]</div>" .->4
+    2-. "<div>Сопровождает заказы</div><div style='font-size: 70%'>[HTTPS]</div>" .->4
+    4-. "<div>Вызывает API</div><div style='font-size: 70%'>[JSON/HTTPS]</div>" .->5
+    5-. "<div>Читает и пишет</div><div style='font-size: 70%'>[SQL/TCP]</div>" .->12
+    5-. "<div>Читает и пишет кэш</div><div style='font-size: 70%'>[Redis protocol]</div>" .->13
+    5-. "<div>Публикует события</div><div style='font-size: 70%'>[Kafka protocol]</div>" .->14
+    5-. "<div>Инициирует оплату</div><div style='font-size: 70%'>[HTTPS]</div>" .->15
+    5-. "<div>Резервирует товар</div><div style='font-size: 70%'>[HTTPS]</div>" .->16
+    5-. "<div>Создаёт доставку</div><div style='font-size: 70%'>[HTTPS]</div>" .->17
+    5-. "<div>Запрашивает уведомления</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
+
+  end

@@ -1,0 +1,646 @@
+{
+  "configuration" : { },
+  "description" : "Демо для доклада C4 + Structurizr",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedDate" : "2026-12-12T14:39:32Z",
+  "model" : {
+    "people" : [ {
+      "description" : "Оформляет и отслеживает заказы",
+      "id" : "1",
+      "name" : "Клиент",
+      "properties" : {
+        "structurizr.dsl.identifier" : "customer"
+      },
+      "relationships" : [ {
+        "description" : "Оформляет и просматривает заказы",
+        "destinationId" : "4",
+        "id" : "19",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Оформляет и просматривает заказы",
+        "destinationId" : "3",
+        "id" : "20",
+        "linkedRelationshipId" : "19",
+        "sourceId" : "1",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Сопровождает заказы",
+      "id" : "2",
+      "name" : "Оператор поддержки",
+      "properties" : {
+        "structurizr.dsl.identifier" : "support"
+      },
+      "relationships" : [ {
+        "description" : "Сопровождает заказы",
+        "destinationId" : "4",
+        "id" : "21",
+        "sourceId" : "2",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Сопровождает заказы",
+        "destinationId" : "3",
+        "id" : "22",
+        "linkedRelationshipId" : "21",
+        "sourceId" : "2",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "containers" : [ {
+        "description" : "UI для клиента и поддержки",
+        "documentation" : { },
+        "id" : "4",
+        "name" : "Веб-приложение",
+        "properties" : {
+          "structurizr.dsl.identifier" : "orders.web"
+        },
+        "relationships" : [ {
+          "description" : "Вызывает API",
+          "destinationId" : "5",
+          "id" : "23",
+          "sourceId" : "4",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "HTTPS"
+      }, {
+        "components" : [ {
+          "description" : "REST API",
+          "documentation" : { },
+          "id" : "6",
+          "name" : "OrderController",
+          "properties" : {
+            "structurizr.dsl.identifier" : "orders.api.controller"
+          },
+          "relationships" : [ {
+            "description" : "Использует",
+            "destinationId" : "7",
+            "id" : "35",
+            "sourceId" : "6",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring MVC"
+        }, {
+          "description" : "Сценарии заказа",
+          "documentation" : { },
+          "id" : "7",
+          "name" : "OrderApplicationService",
+          "properties" : {
+            "structurizr.dsl.identifier" : "orders.api.appService"
+          },
+          "relationships" : [ {
+            "description" : "Использует",
+            "destinationId" : "8",
+            "id" : "36",
+            "sourceId" : "7",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Использует",
+            "destinationId" : "9",
+            "id" : "37",
+            "sourceId" : "7",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Использует",
+            "destinationId" : "10",
+            "id" : "38",
+            "sourceId" : "7",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Использует",
+            "destinationId" : "11",
+            "id" : "39",
+            "sourceId" : "7",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Java"
+        }, {
+          "description" : "Доступ к PostgreSQL",
+          "documentation" : { },
+          "id" : "8",
+          "name" : "OrderRepository",
+          "properties" : {
+            "structurizr.dsl.identifier" : "orders.api.repository"
+          },
+          "relationships" : [ {
+            "description" : "SQL",
+            "destinationId" : "12",
+            "id" : "40",
+            "sourceId" : "8",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring Data JDBC"
+        }, {
+          "description" : "Кэш статусов и идемпотентность",
+          "documentation" : { },
+          "id" : "9",
+          "name" : "OrderCacheAccess",
+          "properties" : {
+            "structurizr.dsl.identifier" : "orders.api.cacheAccess"
+          },
+          "relationships" : [ {
+            "description" : "Redis protocol",
+            "destinationId" : "13",
+            "id" : "41",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring Data Redis"
+        }, {
+          "description" : "Публикация событий заказа",
+          "documentation" : { },
+          "id" : "10",
+          "name" : "OrderEventPublisher",
+          "properties" : {
+            "structurizr.dsl.identifier" : "orders.api.eventPublisher"
+          },
+          "relationships" : [ {
+            "description" : "Kafka protocol",
+            "destinationId" : "14",
+            "id" : "42",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring Kafka"
+        }, {
+          "description" : "Исходящие интеграции",
+          "documentation" : { },
+          "id" : "11",
+          "name" : "IntegrationGateway",
+          "properties" : {
+            "structurizr.dsl.identifier" : "orders.api.integration"
+          },
+          "relationships" : [ {
+            "description" : "Оплата",
+            "destinationId" : "15",
+            "id" : "43",
+            "sourceId" : "11",
+            "tags" : "Relationship",
+            "technology" : "HTTPS"
+          }, {
+            "description" : "Склад",
+            "destinationId" : "16",
+            "id" : "44",
+            "sourceId" : "11",
+            "tags" : "Relationship",
+            "technology" : "HTTPS"
+          }, {
+            "description" : "Доставка",
+            "destinationId" : "17",
+            "id" : "45",
+            "sourceId" : "11",
+            "tags" : "Relationship",
+            "technology" : "HTTPS"
+          }, {
+            "description" : "Уведомления",
+            "destinationId" : "18",
+            "id" : "46",
+            "sourceId" : "11",
+            "tags" : "Relationship",
+            "technology" : "HTTPS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Java"
+        } ],
+        "description" : "Сценарии заказа",
+        "documentation" : { },
+        "id" : "5",
+        "name" : "Order API",
+        "properties" : {
+          "structurizr.dsl.identifier" : "orders.api"
+        },
+        "relationships" : [ {
+          "description" : "Читает и пишет",
+          "destinationId" : "12",
+          "id" : "24",
+          "sourceId" : "5",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP"
+        }, {
+          "description" : "Читает и пишет кэш",
+          "destinationId" : "13",
+          "id" : "25",
+          "sourceId" : "5",
+          "tags" : "Relationship",
+          "technology" : "Redis protocol"
+        }, {
+          "description" : "Публикует события",
+          "destinationId" : "14",
+          "id" : "26",
+          "sourceId" : "5",
+          "tags" : "Relationship",
+          "technology" : "Kafka protocol"
+        }, {
+          "description" : "Инициирует оплату",
+          "destinationId" : "15",
+          "id" : "27",
+          "sourceId" : "5",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Резервирует товар",
+          "destinationId" : "16",
+          "id" : "29",
+          "sourceId" : "5",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Создаёт доставку",
+          "destinationId" : "17",
+          "id" : "31",
+          "sourceId" : "5",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Запрашивает уведомления",
+          "destinationId" : "18",
+          "id" : "33",
+          "sourceId" : "5",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Spring Boot"
+      }, {
+        "description" : "Заказы и статусы",
+        "documentation" : { },
+        "id" : "12",
+        "name" : "PostgreSQL",
+        "properties" : {
+          "structurizr.dsl.identifier" : "orders.db"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "PostgreSQL"
+      }, {
+        "description" : "Кэш статуса заказа",
+        "documentation" : { },
+        "id" : "13",
+        "name" : "Redis",
+        "properties" : {
+          "structurizr.dsl.identifier" : "orders.cache"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "Redis"
+      }, {
+        "description" : "События заказа",
+        "documentation" : { },
+        "id" : "14",
+        "name" : "Kafka",
+        "properties" : {
+          "structurizr.dsl.identifier" : "orders.broker"
+        },
+        "tags" : "Element,Container,Message Broker",
+        "technology" : "Apache Kafka"
+      } ],
+      "description" : "Оформление и сопровождение заказов интернет-магазина",
+      "documentation" : { },
+      "id" : "3",
+      "name" : "Система заказов",
+      "properties" : {
+        "structurizr.dsl.identifier" : "orders"
+      },
+      "relationships" : [ {
+        "description" : "Инициирует оплату",
+        "destinationId" : "15",
+        "id" : "28",
+        "linkedRelationshipId" : "27",
+        "sourceId" : "3",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Резервирует товар",
+        "destinationId" : "16",
+        "id" : "30",
+        "linkedRelationshipId" : "29",
+        "sourceId" : "3",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Создаёт доставку",
+        "destinationId" : "17",
+        "id" : "32",
+        "linkedRelationshipId" : "31",
+        "sourceId" : "3",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Запрашивает уведомления",
+        "destinationId" : "18",
+        "id" : "34",
+        "linkedRelationshipId" : "33",
+        "sourceId" : "3",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Software System"
+    }, {
+      "description" : "Приём оплаты",
+      "documentation" : { },
+      "id" : "15",
+      "name" : "Платёжный шлюз",
+      "properties" : {
+        "structurizr.dsl.identifier" : "payments"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Резерв и остатки",
+      "documentation" : { },
+      "id" : "16",
+      "name" : "Склад (WMS)",
+      "properties" : {
+        "structurizr.dsl.identifier" : "wms"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Создание отгрузки",
+      "documentation" : { },
+      "id" : "17",
+      "name" : "Служба доставки",
+      "properties" : {
+        "structurizr.dsl.identifier" : "delivery"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "SMS, email, push",
+      "documentation" : { },
+      "id" : "18",
+      "name" : "Сервис уведомлений",
+      "properties" : {
+        "structurizr.dsl.identifier" : "notifications"
+      },
+      "tags" : "Element,Software System,External"
+    } ]
+  },
+  "name" : "Система заказов",
+  "properties" : {
+    "structurizr.inspection.error" : "11",
+    "structurizr.dsl" : "d29ya3NwYWNlICLQodC40YHRgtC10LzQsCDQt9Cw0LrQsNC30L7QsiIgItCU0LXQvNC+INC00LvRjyDQtNC+0LrQu9Cw0LTQsCBDNCArIFN0cnVjdHVyaXpyIiB7CgogICAgIWlkZW50aWZpZXJzIGhpZXJhcmNoaWNhbAoKICAgIG1vZGVsIHsKICAgICAgICBjdXN0b21lciA9IHBlcnNvbiAi0JrQu9C40LXQvdGCIiAi0J7RhNC+0YDQvNC70Y/QtdGCINC4INC+0YLRgdC70LXQttC40LLQsNC10YIg0LfQsNC60LDQt9GLIgogICAgICAgIHN1cHBvcnQgPSBwZXJzb24gItCe0L/QtdGA0LDRgtC+0YAg0L/QvtC00LTQtdGA0LbQutC4IiAi0KHQvtC/0YDQvtCy0L7QttC00LDQtdGCINC30LDQutCw0LfRiyIKCiAgICAgICAgb3JkZXJzID0gc29mdHdhcmVTeXN0ZW0gItCh0LjRgdGC0LXQvNCwINC30LDQutCw0LfQvtCyIiAi0J7RhNC+0YDQvNC70LXQvdC40LUg0Lgg0YHQvtC/0YDQvtCy0L7QttC00LXQvdC40LUg0LfQsNC60LDQt9C+0LIg0LjQvdGC0LXRgNC90LXRgi3QvNCw0LPQsNC30LjQvdCwIiB7CiAgICAgICAgICAgIHdlYiA9IGNvbnRhaW5lciAi0JLQtdCxLdC/0YDQuNC70L7QttC10L3QuNC1IiAiVUkg0LTQu9GPINC60LvQuNC10L3RgtCwINC4INC/0L7QtNC00LXRgNC20LrQuCIgIkhUVFBTIgogICAgICAgICAgICBhcGkgPSBjb250YWluZXIgIk9yZGVyIEFQSSIgItCh0YbQtdC90LDRgNC40Lgg0LfQsNC60LDQt9CwIiAiU3ByaW5nIEJvb3QiIHsKICAgICAgICAgICAgICAgIGNvbnRyb2xsZXIgPSBjb21wb25lbnQgIk9yZGVyQ29udHJvbGxlciIgIlJFU1QgQVBJIiAiU3ByaW5nIE1WQyIKICAgICAgICAgICAgICAgIGFwcFNlcnZpY2UgPSBjb21wb25lbnQgIk9yZGVyQXBwbGljYXRpb25TZXJ2aWNlIiAi0KHRhtC10L3QsNGA0LjQuCDQt9Cw0LrQsNC30LAiICJKYXZhIgogICAgICAgICAgICAgICAgcmVwb3NpdG9yeSA9IGNvbXBvbmVudCAiT3JkZXJSZXBvc2l0b3J5IiAi0JTQvtGB0YLRg9C/INC6IFBvc3RncmVTUUwiICJTcHJpbmcgRGF0YSBKREJDIgogICAgICAgICAgICAgICAgY2FjaGVBY2Nlc3MgPSBjb21wb25lbnQgIk9yZGVyQ2FjaGVBY2Nlc3MiICLQmtGN0Ygg0YHRgtCw0YLRg9GB0L7QsiDQuCDQuNC00LXQvNC/0L7RgtC10L3RgtC90L7RgdGC0YwiICJTcHJpbmcgRGF0YSBSZWRpcyIKICAgICAgICAgICAgICAgIGV2ZW50UHVibGlzaGVyID0gY29tcG9uZW50ICJPcmRlckV2ZW50UHVibGlzaGVyIiAi0J/Rg9Cx0LvQuNC60LDRhtC40Y8g0YHQvtCx0YvRgtC40Lkg0LfQsNC60LDQt9CwIiAiU3ByaW5nIEthZmthIgogICAgICAgICAgICAgICAgaW50ZWdyYXRpb24gPSBjb21wb25lbnQgIkludGVncmF0aW9uR2F0ZXdheSIgItCY0YHRhdC+0LTRj9GJ0LjQtSDQuNC90YLQtdCz0YDQsNGG0LjQuCIgIkphdmEiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZGIgPSBjb250YWluZXIgIlBvc3RncmVTUUwiICLQl9Cw0LrQsNC30Ysg0Lgg0YHRgtCw0YLRg9GB0YsiICJQb3N0Z3JlU1FMIiB7CiAgICAgICAgICAgICAgICB0YWdzICJEYXRhYmFzZSIKICAgICAgICAgICAgfQogICAgICAgICAgICBjYWNoZSA9IGNvbnRhaW5lciAiUmVkaXMiICLQmtGN0Ygg0YHRgtCw0YLRg9GB0LAg0LfQsNC60LDQt9CwIiAiUmVkaXMiIHsKICAgICAgICAgICAgICAgIHRhZ3MgIkRhdGFiYXNlIgogICAgICAgICAgICB9CiAgICAgICAgICAgIGJyb2tlciA9IGNvbnRhaW5lciAiS2Fma2EiICLQodC+0LHRi9GC0LjRjyDQt9Cw0LrQsNC30LAiICJBcGFjaGUgS2Fma2EiIHsKICAgICAgICAgICAgICAgIHRhZ3MgIk1lc3NhZ2UgQnJva2VyIgogICAgICAgICAgICB9CiAgICAgICAgfQoKICAgICAgICBwYXltZW50cyA9IHNvZnR3YXJlU3lzdGVtICLQn9C70LDRgtGR0LbQvdGL0Lkg0YjQu9GO0LciICLQn9GA0LjRkdC8INC+0L/Qu9Cw0YLRiyIgewogICAgICAgICAgICB0YWdzICJFeHRlcm5hbCIKICAgICAgICB9CiAgICAgICAgd21zID0gc29mdHdhcmVTeXN0ZW0gItCh0LrQu9Cw0LQgKFdNUykiICLQoNC10LfQtdGA0LIg0Lgg0L7RgdGC0LDRgtC60LgiIHsKICAgICAgICAgICAgdGFncyAiRXh0ZXJuYWwiCiAgICAgICAgfQogICAgICAgIGRlbGl2ZXJ5ID0gc29mdHdhcmVTeXN0ZW0gItCh0LvRg9C20LHQsCDQtNC+0YHRgtCw0LLQutC4IiAi0KHQvtC30LTQsNC90LjQtSDQvtGC0LPRgNGD0LfQutC4IiB7CiAgICAgICAgICAgIHRhZ3MgIkV4dGVybmFsIgogICAgICAgIH0KICAgICAgICBub3RpZmljYXRpb25zID0gc29mdHdhcmVTeXN0ZW0gItCh0LXRgNCy0LjRgSDRg9Cy0LXQtNC+0LzQu9C10L3QuNC5IiAiU01TLCBlbWFpbCwgcHVzaCIgewogICAgICAgICAgICB0YWdzICJFeHRlcm5hbCIKICAgICAgICB9CgogICAgICAgIGN1c3RvbWVyIC0+IG9yZGVycy53ZWIgItCe0YTQvtGA0LzQu9GP0LXRgiDQuCDQv9GA0L7RgdC80LDRgtGA0LjQstCw0LXRgiDQt9Cw0LrQsNC30YsiICJIVFRQUyIKICAgICAgICBzdXBwb3J0IC0+IG9yZGVycy53ZWIgItCh0L7Qv9GA0L7QstC+0LbQtNCw0LXRgiDQt9Cw0LrQsNC30YsiICJIVFRQUyIKICAgICAgICBvcmRlcnMud2ViIC0+IG9yZGVycy5hcGkgItCS0YvQt9GL0LLQsNC10YIgQVBJIiAiSlNPTi9IVFRQUyIKCiAgICAgICAgb3JkZXJzLmFwaSAtPiBvcmRlcnMuZGIgItCn0LjRgtCw0LXRgiDQuCDQv9C40YjQtdGCIiAiU1FML1RDUCIKICAgICAgICBvcmRlcnMuYXBpIC0+IG9yZGVycy5jYWNoZSAi0KfQuNGC0LDQtdGCINC4INC/0LjRiNC10YIg0LrRjdGIIiAiUmVkaXMgcHJvdG9jb2wiCiAgICAgICAgb3JkZXJzLmFwaSAtPiBvcmRlcnMuYnJva2VyICLQn9GD0LHQu9C40LrRg9C10YIg0YHQvtCx0YvRgtC40Y8iICJLYWZrYSBwcm90b2NvbCIKCiAgICAgICAgb3JkZXJzLmFwaSAtPiBwYXltZW50cyAi0JjQvdC40YbQuNC40YDRg9C10YIg0L7Qv9C70LDRgtGDIiAiSFRUUFMiCiAgICAgICAgb3JkZXJzLmFwaSAtPiB3bXMgItCg0LXQt9C10YDQstC40YDRg9C10YIg0YLQvtCy0LDRgCIgIkhUVFBTIgogICAgICAgIG9yZGVycy5hcGkgLT4gZGVsaXZlcnkgItCh0L7Qt9C00LDRkdGCINC00L7RgdGC0LDQstC60YMiICJIVFRQUyIKICAgICAgICBvcmRlcnMuYXBpIC0+IG5vdGlmaWNhdGlvbnMgItCX0LDQv9GA0LDRiNC40LLQsNC10YIg0YPQstC10LTQvtC80LvQtdC90LjRjyIgIkhUVFBTIgoKICAgICAgICBvcmRlcnMuYXBpLmNvbnRyb2xsZXIgLT4gb3JkZXJzLmFwaS5hcHBTZXJ2aWNlICLQmNGB0L/QvtC70YzQt9GD0LXRgiIKICAgICAgICBvcmRlcnMuYXBpLmFwcFNlcnZpY2UgLT4gb3JkZXJzLmFwaS5yZXBvc2l0b3J5ICLQmNGB0L/QvtC70YzQt9GD0LXRgiIKICAgICAgICBvcmRlcnMuYXBpLmFwcFNlcnZpY2UgLT4gb3JkZXJzLmFwaS5jYWNoZUFjY2VzcyAi0JjRgdC/0L7Qu9GM0LfRg9C10YIiCiAgICAgICAgb3JkZXJzLmFwaS5hcHBTZXJ2aWNlIC0+IG9yZGVycy5hcGkuZXZlbnRQdWJsaXNoZXIgItCY0YHQv9C+0LvRjNC30YPQtdGCIgogICAgICAgIG9yZGVycy5hcGkuYXBwU2VydmljZSAtPiBvcmRlcnMuYXBpLmludGVncmF0aW9uICLQmNGB0L/QvtC70YzQt9GD0LXRgiIKCiAgICAgICAgb3JkZXJzLmFwaS5yZXBvc2l0b3J5IC0+IG9yZGVycy5kYiAiU1FMIgogICAgICAgIG9yZGVycy5hcGkuY2FjaGVBY2Nlc3MgLT4gb3JkZXJzLmNhY2hlICJSZWRpcyBwcm90b2NvbCIKICAgICAgICBvcmRlcnMuYXBpLmV2ZW50UHVibGlzaGVyIC0+IG9yZGVycy5icm9rZXIgIkthZmthIHByb3RvY29sIgoKICAgICAgICBvcmRlcnMuYXBpLmludGVncmF0aW9uIC0+IHBheW1lbnRzICLQntC/0LvQsNGC0LAiICJIVFRQUyIKICAgICAgICBvcmRlcnMuYXBpLmludGVncmF0aW9uIC0+IHdtcyAi0KHQutC70LDQtCIgIkhUVFBTIgogICAgICAgIG9yZGVycy5hcGkuaW50ZWdyYXRpb24gLT4gZGVsaXZlcnkgItCU0L7RgdGC0LDQstC60LAiICJIVFRQUyIKICAgICAgICBvcmRlcnMuYXBpLmludGVncmF0aW9uIC0+IG5vdGlmaWNhdGlvbnMgItCj0LLQtdC00L7QvNC70LXQvdC40Y8iICJIVFRQUyIKICAgIH0KCiAgICB2aWV3cyB7CiAgICAgICAgc3lzdGVtQ29udGV4dCBvcmRlcnMgIlN5c3RlbUNvbnRleHQiICLQlNC40LDQs9GA0LDQvNC80LAg0LrQvtC90YLQtdC60YHRgtCwOiDQodC40YHRgtC10LzQsCDQt9Cw0LrQsNC30L7QsiIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgYXV0b0xheW91dCBscgogICAgICAgIH0KCiAgICAgICAgY29udGFpbmVyIG9yZGVycyAiQ29udGFpbmVycyIgItCa0L7QvdGC0LXQudC90LXRgNGLOiDQodC40YHRgtC10LzQsCDQt9Cw0LrQsNC30L7QsiIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgYXV0b0xheW91dCBscgogICAgICAgIH0KCiAgICAgICAgY29tcG9uZW50IG9yZGVycy5hcGkgIkNvbXBvbmVudHMtQVBJIiAi0JrQvtC80L/QvtC90LXQvdGC0YsgT3JkZXIgQVBJIiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICBhdXRvTGF5b3V0IGxyCiAgICAgICAgfQoKICAgICAgICBzdHlsZXMgewogICAgICAgICAgICBlbGVtZW50ICJFbGVtZW50IiB7CiAgICAgICAgICAgICAgICBzaGFwZSBSb3VuZGVkQm94CiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiUGVyc29uIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBQZXJzb24KICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJFeHRlcm5hbCIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjOTk5OTk5CiAgICAgICAgICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiRGF0YWJhc2UiIHsKICAgICAgICAgICAgICAgIHNoYXBlIEN5bGluZGVyCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiTWVzc2FnZSBCcm9rZXIiIHsKICAgICAgICAgICAgICAgIHNoYXBlIFBpcGUKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0KfQ==",
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.warning" : "0"
+  },
+  "views" : {
+    "componentViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "containerId" : "5",
+      "description" : "Компоненты Order API",
+      "elements" : [ {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "13",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "14",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "15",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "16",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "17",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "18",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "Components-API",
+      "name" : "Component View: Система заказов - Order API",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "35"
+      }, {
+        "id" : "36"
+      }, {
+        "id" : "37"
+      }, {
+        "id" : "38"
+      }, {
+        "id" : "39"
+      }, {
+        "id" : "40"
+      }, {
+        "id" : "41"
+      }, {
+        "id" : "42"
+      }, {
+        "id" : "43"
+      }, {
+        "id" : "44"
+      }, {
+        "id" : "45"
+      }, {
+        "id" : "46"
+      } ]
+    } ],
+    "configuration" : {
+      "styles" : {
+        "elements" : [ {
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
+          "shape" : "RoundedBox",
+          "tag" : "Element"
+        }, {
+          "background" : "#999999",
+          "color" : "#ffffff",
+          "tag" : "External"
+        }, {
+          "shape" : "Pipe",
+          "tag" : "Message Broker"
+        }, {
+          "shape" : "Person",
+          "tag" : "Person"
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Контейнеры: Система заказов",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "13",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "14",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "15",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "16",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "17",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "18",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "Containers",
+      "name" : "Container View: Система заказов",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "19"
+      }, {
+        "id" : "21"
+      }, {
+        "id" : "23"
+      }, {
+        "id" : "24"
+      }, {
+        "id" : "25"
+      }, {
+        "id" : "26"
+      }, {
+        "id" : "27"
+      }, {
+        "id" : "29"
+      }, {
+        "id" : "31"
+      }, {
+        "id" : "33"
+      } ],
+      "softwareSystemId" : "3"
+    } ],
+    "systemContextViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Диаграмма контекста: Система заказов",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "15",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "16",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "17",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "18",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "SystemContext",
+      "name" : "System Context View: Система заказов",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "20"
+      }, {
+        "id" : "22"
+      }, {
+        "id" : "28"
+      }, {
+        "id" : "30"
+      }, {
+        "id" : "32"
+      }, {
+        "id" : "34"
+      } ],
+      "softwareSystemId" : "3"
+    } ]
+  }
+}

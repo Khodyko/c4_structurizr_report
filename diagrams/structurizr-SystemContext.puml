@@ -1,0 +1,34 @@
+@startuml
+title <size:24>System Context View: Система заказов</size>\n<size:24>Диаграмма контекста: Система заказов</size>
+
+set separator none
+left to right direction
+
+<style>
+  root {
+    BackgroundColor: #ffffff
+    FontColor: #444444
+  }
+</style>
+
+!include <C4/C4>
+!include <C4/C4_Context>
+
+Person(Клиент, "Клиент", $descr="Оформляет и отслеживает заказы", $tags="", $link="")
+System(Платёжныйшлюз, "Платёжный шлюз", $descr="Приём оплаты", $tags="", $link="")
+System(СкладWMS, "Склад (WMS)", $descr="Резерв и остатки", $tags="", $link="")
+System(Службадоставки, "Служба доставки", $descr="Создание отгрузки", $tags="", $link="")
+System(Сервисуведомлений, "Сервис уведомлений", $descr="SMS, email, push", $tags="", $link="")
+Person(Операторподдержки, "Оператор поддержки", $descr="Сопровождает заказы", $tags="", $link="")
+System(Системазаказов, "Система заказов", $descr="Оформление и сопровождение заказов интернет-магазина", $tags="", $link="")
+
+Rel(Клиент, Системазаказов, "Оформляет и просматривает заказы", $techn="HTTPS", $tags="", $link="")
+Rel(Операторподдержки, Системазаказов, "Сопровождает заказы", $techn="HTTPS", $tags="", $link="")
+Rel(Системазаказов, Платёжныйшлюз, "Инициирует оплату", $techn="HTTPS", $tags="", $link="")
+Rel(Системазаказов, СкладWMS, "Резервирует товар", $techn="HTTPS", $tags="", $link="")
+Rel(Системазаказов, Службадоставки, "Создаёт доставку", $techn="HTTPS", $tags="", $link="")
+Rel(Системазаказов, Сервисуведомлений, "Запрашивает уведомления", $techn="HTTPS", $tags="", $link="")
+
+SHOW_LEGEND(true)
+hide stereotypes
+@enduml

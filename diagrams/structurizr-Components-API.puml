@@ -1,0 +1,54 @@
+@startuml
+title <size:24>Component View: Система заказов - Order API</size>\n<size:24>Компоненты Order API</size>
+
+set separator none
+left to right direction
+
+<style>
+  root {
+    BackgroundColor: #ffffff
+    FontColor: #444444
+  }
+</style>
+
+!include <C4/C4>
+!include <C4/C4_Context>
+!include <C4/C4_Container>
+!include <C4/C4_Component>
+
+System(Платёжныйшлюз, "Платёжный шлюз", $descr="Приём оплаты", $tags="", $link="")
+System(СкладWMS, "Склад (WMS)", $descr="Резерв и остатки", $tags="", $link="")
+System(Службадоставки, "Служба доставки", $descr="Создание отгрузки", $tags="", $link="")
+System(Сервисуведомлений, "Сервис уведомлений", $descr="SMS, email, push", $tags="", $link="")
+
+System_Boundary("Системазаказов_boundary", "Система заказов", $tags="") {
+  Container_Boundary("Системазаказов.OrderAPI_boundary", "Order API", $tags="") {
+    Component(Системазаказов.OrderAPI.OrderEventPublisher, "OrderEventPublisher", $techn="Spring Kafka", $descr="Публикация событий заказа", $tags="", $link="")
+    Component(Системазаказов.OrderAPI.IntegrationGateway, "IntegrationGateway", $techn="Java", $descr="Исходящие интеграции", $tags="", $link="")
+    Component(Системазаказов.OrderAPI.OrderController, "OrderController", $techn="Spring MVC", $descr="REST API", $tags="", $link="")
+    Component(Системазаказов.OrderAPI.OrderApplicationService, "OrderApplicationService", $techn="Java", $descr="Сценарии заказа", $tags="", $link="")
+    Component(Системазаказов.OrderAPI.OrderRepository, "OrderRepository", $techn="Spring Data JDBC", $descr="Доступ к PostgreSQL", $tags="", $link="")
+    Component(Системазаказов.OrderAPI.OrderCacheAccess, "OrderCacheAccess", $techn="Spring Data Redis", $descr="Кэш статусов и идемпотентность", $tags="", $link="")
+  }
+
+  ContainerDb(Системазаказов.PostgreSQL, "PostgreSQL", $techn="PostgreSQL", $descr="Заказы и статусы", $tags="", $link="")
+  ContainerDb(Системазаказов.Redis, "Redis", $techn="Redis", $descr="Кэш статуса заказа", $tags="", $link="")
+  ContainerQueue(Системазаказов.Kafka, "Kafka", $techn="Apache Kafka", $descr="События заказа", $tags="", $link="")
+}
+
+Rel(Системазаказов.OrderAPI.OrderController, Системазаказов.OrderAPI.OrderApplicationService, "Использует", $techn="", $tags="", $link="")
+Rel(Системазаказов.OrderAPI.OrderApplicationService, Системазаказов.OrderAPI.OrderRepository, "Использует", $techn="", $tags="", $link="")
+Rel(Системазаказов.OrderAPI.OrderApplicationService, Системазаказов.OrderAPI.OrderCacheAccess, "Использует", $techn="", $tags="", $link="")
+Rel(Системазаказов.OrderAPI.OrderApplicationService, Системазаказов.OrderAPI.OrderEventPublisher, "Использует", $techn="", $tags="", $link="")
+Rel(Системазаказов.OrderAPI.OrderApplicationService, Системазаказов.OrderAPI.IntegrationGateway, "Использует", $techn="", $tags="", $link="")
+Rel(Системазаказов.OrderAPI.OrderRepository, Системазаказов.PostgreSQL, "SQL", $techn="", $tags="", $link="")
+Rel(Системазаказов.OrderAPI.OrderCacheAccess, Системазаказов.Redis, "Redis protocol", $techn="", $tags="", $link="")
+Rel(Системазаказов.OrderAPI.OrderEventPublisher, Системазаказов.Kafka, "Kafka protocol", $techn="", $tags="", $link="")
+Rel(Системазаказов.OrderAPI.IntegrationGateway, Платёжныйшлюз, "Оплата", $techn="HTTPS", $tags="", $link="")
+Rel(Системазаказов.OrderAPI.IntegrationGateway, СкладWMS, "Склад", $techn="HTTPS", $tags="", $link="")
+Rel(Системазаказов.OrderAPI.IntegrationGateway, Службадоставки, "Доставка", $techn="HTTPS", $tags="", $link="")
+Rel(Системазаказов.OrderAPI.IntegrationGateway, Сервисуведомлений, "Уведомления", $techn="HTTPS", $tags="", $link="")
+
+SHOW_LEGEND(true)
+hide stereotypes
+@enduml

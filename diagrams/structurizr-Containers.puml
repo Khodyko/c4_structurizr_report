@@ -1,0 +1,46 @@
+@startuml
+title <size:24>Container View: Система заказов</size>\n<size:24>Контейнеры: Система заказов</size>
+
+set separator none
+left to right direction
+
+<style>
+  root {
+    BackgroundColor: #ffffff
+    FontColor: #444444
+  }
+</style>
+
+!include <C4/C4>
+!include <C4/C4_Context>
+!include <C4/C4_Container>
+
+Person(Клиент, "Клиент", $descr="Оформляет и отслеживает заказы", $tags="", $link="")
+Person(Операторподдержки, "Оператор поддержки", $descr="Сопровождает заказы", $tags="", $link="")
+System(Платёжныйшлюз, "Платёжный шлюз", $descr="Приём оплаты", $tags="", $link="")
+System(СкладWMS, "Склад (WMS)", $descr="Резерв и остатки", $tags="", $link="")
+System(Службадоставки, "Служба доставки", $descr="Создание отгрузки", $tags="", $link="")
+System(Сервисуведомлений, "Сервис уведомлений", $descr="SMS, email, push", $tags="", $link="")
+
+System_Boundary("Системазаказов_boundary", "Система заказов", $tags="") {
+  ContainerDb(Системазаказов.PostgreSQL, "PostgreSQL", $techn="PostgreSQL", $descr="Заказы и статусы", $tags="", $link="")
+  ContainerDb(Системазаказов.Redis, "Redis", $techn="Redis", $descr="Кэш статуса заказа", $tags="", $link="")
+  ContainerQueue(Системазаказов.Kafka, "Kafka", $techn="Apache Kafka", $descr="События заказа", $tags="", $link="")
+  Container(Системазаказов.Вебприложение, "Веб-приложение", $techn="HTTPS", $descr="UI для клиента и поддержки", $tags="", $link="")
+  Container(Системазаказов.OrderAPI, "Order API", $techn="Spring Boot", $descr="Сценарии заказа", $tags="", $link="")
+}
+
+Rel(Клиент, Системазаказов.Вебприложение, "Оформляет и просматривает заказы", $techn="HTTPS", $tags="", $link="")
+Rel(Операторподдержки, Системазаказов.Вебприложение, "Сопровождает заказы", $techn="HTTPS", $tags="", $link="")
+Rel(Системазаказов.Вебприложение, Системазаказов.OrderAPI, "Вызывает API", $techn="JSON/HTTPS", $tags="", $link="")
+Rel(Системазаказов.OrderAPI, Системазаказов.PostgreSQL, "Читает и пишет", $techn="SQL/TCP", $tags="", $link="")
+Rel(Системазаказов.OrderAPI, Системазаказов.Redis, "Читает и пишет кэш", $techn="Redis protocol", $tags="", $link="")
+Rel(Системазаказов.OrderAPI, Системазаказов.Kafka, "Публикует события", $techn="Kafka protocol", $tags="", $link="")
+Rel(Системазаказов.OrderAPI, Платёжныйшлюз, "Инициирует оплату", $techn="HTTPS", $tags="", $link="")
+Rel(Системазаказов.OrderAPI, СкладWMS, "Резервирует товар", $techn="HTTPS", $tags="", $link="")
+Rel(Системазаказов.OrderAPI, Службадоставки, "Создаёт доставку", $techn="HTTPS", $tags="", $link="")
+Rel(Системазаказов.OrderAPI, Сервисуведомлений, "Запрашивает уведомления", $techn="HTTPS", $tags="", $link="")
+
+SHOW_LEGEND(true)
+hide stereotypes
+@enduml
