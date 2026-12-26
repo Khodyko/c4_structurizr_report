@@ -1,0 +1,30 @@
+---
+description: Вёрстка слайдов доклада — цвета, шрифты, фоны, Google Slides MCP
+globs: presentation/**/*,docs/talk-slides.md,docs/talk-detailed.md,docs/presentation-style.md
+alwaysApply: false
+---
+
+# Слайды доклада C4
+
+Полная спецификация: [docs/presentation-style.md](../../docs/presentation-style.md).
+
+## Обязательно
+
+- Формат **16:9**, страница **720×405 pt** (Google Slides).
+- Шрифт **Arial**: **30 pt Bold** (заголовок), **20 pt Bold** (пункты), **13 pt** (пояснения), **10 pt** (источник).
+- Цвета текста: `#1F1F1F` на светлом, `#2666C7` акцент/источник, `#FFFFFF` на синем и бетоне.
+- Фоны только из `presentation/bg-01` … `bg-04`; контентные слайды — **bg-02** на весь кадр.
+- Вёрстка дека — **MCP Google Slides** (`@a1-x-tech/mcp-google-slides`), картинки через `create_image` + абсолютные пути к ассетам проекта.
+- Рендер **без Python** — см. [presentation-ai-images.mdc](presentation-ai-images.mdc).
+
+## Макеты
+
+- Эталон типографики: слайд-макет №1 в деке `c4-presentation`.
+- Контент: розовая полоска ~8 pt слева у списка; **не** добавлять нижний footer без запроса.
+- Титул: отдельная линейка ([slide-01-title.png](../../presentation/slide-01-title.png)), не смешивать с белыми контентными слайдами.
+- C4 + автор: текст слева, **фото Simon Brown справа**; определения уровней — по [c4model.com](https://c4model.com/diagrams).
+
+## Дек
+
+Presentation ID: `1oOdnmWSJX4y8ARGkAA5AZYTyxapuJpT6YvPWlZwHzjs`.  
+Сценарий: [talk-slides.md](../../docs/talk-slides.md).

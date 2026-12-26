@@ -75,6 +75,16 @@ Container ≠ Docker. Деплой в модель не включаем.
 | `workspace.dsl` | Модель и views |
 | `diagrams/` | Экспорт Mermaid и C4-PlantUML (SystemContext, Containers, Components-API) |
 | `img/image.png` | Плохая схема (всё на одном листе, те же сущности) |
+| `img/simon-brown-workshop-sketch.jpg` | Фото схемы с воркшопа (Financial Risk System); источник: Simon Brown, *Visualising Software Architecture*, гл. 3.5 |
+| `img/gallery-*.jpg` | Шесть антипаттернов гл. 3.5 (превью Leanpub): shopping-list, boxes-and-no-lines, functional-view, airline-route-map, generically-true, choose-your-own-adventure |
+| `drawio/c1-context-legend.drawio` | Легенда элементов C1 (фирменный синий `#2666C7`, связи `#EB3366`) |
+| `presentation/c1-context-legend.png` | Экспорт легенды на слайд `c4_slide_c1_legend` |
+| `drawio/c2-containers-legend.drawio` | Легенда элементов C2 (фирменный `#2666C7`) |
+| `presentation/c2-containers-legend.png` | Экспорт на слайд `c4_slide_c2_containers` |
+| `drawio/c3-components-legend.drawio` | Легенда C3: компонент `#85BBF0`, граница контейнера, периметр C1/C2 |
+| `presentation/c3-components-legend.png` | Экспорт на слайд `SLIDES_API803840701_0` (после C2) |
+| `drawio/c4-code-legend.drawio` | Справочник UML Class: класс, интерфейс, пакет + 6 типов связей |
+| `presentation/c4-code-legend.png` | Экспорт на слайд `SLIDES_API177644840_0` (после C3) |
 | `docker compose up` | Structurizr local на :8080 |
 | `.cursor/mcp.json` | MCP Structurizr для Cursor |
 

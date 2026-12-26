@@ -1,0 +1,31 @@
+---
+description: Рендер изображений и схем для доклада — без Python и скриптов
+globs: presentation/**/*,img/**/*
+alwaysApply: false
+---
+
+# Визуальные артефакты (без Python)
+
+Цвета, шрифты и вёрстка слайдов в Google Slides: [presentation-slides.mdc](presentation-slides.mdc), [docs/presentation-style.md](../../docs/presentation-style.md).
+
+В этом проекте **не рендерим** картинки, схемы и слайды через Python (Pillow, matplotlib, собственные `scripts/*.py` и т.п.). Не добавлять виртуальные окружения `.venv` под генерацию графики.
+
+## `presentation/` — слайды, фоны, коллажи
+
+- Использовать встроенный инструмент **GenerateImage** (namespace `cursor`), не Python и не PIL.
+- Передавать исходники в `reference_image_paths` (абсолютные пути к PNG/JPG в проекте).
+- Указывать `aspect_ratio`: для слайдов обычно `16:9`.
+- В `description` явно описывать: что сохранить с референса (фон, текст, композицию) и что изменить.
+- Результат класть в `presentation/` с тем же именем файла, что редактируем (после генерации скопировать из каталога assets агента).
+
+## `img/` — схемы для слайдов (в т.ч. плохая «Система заказов»)
+
+- **GenerateImage** или правка в **draw.io** (`drawio/`), экспорт в PNG.
+- Либо готовый PNG из редактора / Google Slides (MCP), без скриптов в репозитории.
+- Нормальные C4-виды — из **workspace.dsl** через Structurizr (Docker, см. README) в `diagrams/`, не рисовать Python-ом.
+
+## Диаграммы и дек
+
+- Модель: `workspace.dsl`.
+- Экспорт Mermaid / PlantUML: `docker run … structurizr/structurizr export` (как в README).
+- Вёрстка в Google Презентациях: MCP `@a1-x-tech/mcp-google-slides`, не кодогенерация картинок на Python.

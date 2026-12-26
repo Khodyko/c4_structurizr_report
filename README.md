@@ -20,16 +20,32 @@ docker run --rm --user "$(id -u):$(id -g)" \
 
 Готовые файлы: [diagrams/](diagrams/).
 
-## MCP Structurizr (Cursor)
+## MCP в Cursor
 
-В проекте: [.cursor/mcp.json](.cursor/mcp.json) — удалённый сервер [mcp.structurizr.com](https://mcp.structurizr.com/mcp).
+Конфигурация: [.cursor/mcp.json](.cursor/mcp.json). После правок перезагрузите серверы: **Settings → MCP**.
 
-После изменения конфигурации перезагрузите MCP в Cursor (Settings → MCP).
+### Structurizr
 
+Удалённый сервер [mcp.structurizr.com](https://mcp.structurizr.com/mcp).  
 Документация: [Structurizr MCP](https://docs.structurizr.com/ai/mcp).
+
+### Google Slides ([@a1-x-tech/mcp-google-slides](https://github.com/A1-x-Tech/mcp-google-slides))
+
+Локальный stdio-сервер через `npx`, Google Cloud на старте **не нужен** (встроенный OAuth).
+
+**Подключение:**
+
+1. **Settings → MCP** → перезагрузить **google-slides** (должен стать зелёным).
+2. В чате агента: «подключи Google Slides» — агент вызовет `start_login`, даст ссылку на согласие Google; редирект поймает `127.0.0.1` на этой машине.
+3. Токены сохраняются в `~/.config/mcp-google-slides/credentials.json`.
+
+Дек доклада: `1oOdnmWSJX4y8ARGkAA5AZYTyxapuJpT6YvPWlZwHzjs` ([редактор](https://docs.google.com/presentation/d/1oOdnmWSJX4y8ARGkAA5AZYTyxapuJpT6YvPWlZwHzjs/edit)).
+
+Комментарии и экспорт PDF/PPTX на **чужих** деках с встроенным клиентом могут не работать — тогда свой OAuth через `setup_instructions` / `set_client` в [документации пакета](https://github.com/A1-x-Tech/mcp-google-slides).
 
 ## Документация доклада
 
 - [example-order-system.md](docs/example-order-system.md) — описание примера
 - [talk-detailed.md](docs/talk-detailed.md) — поинты по блокам
 - [talk-slides.md](docs/talk-slides.md) — слайды
+- [presentation-style.md](docs/presentation-style.md) — фоны, шрифты, цвета, правила вёрстки

@@ -3,6 +3,10 @@
     "structurizr": {
       "command": "npx",
       "args": ["-y", "mcp-remote", "https://mcp.structurizr.com/mcp"]
+    },
+    "google-slides": {
+      "command": "npx",
+      "args": ["-y", "@a1-x-tech/mcp-google-slides@latest"]
     }
   }
 }
