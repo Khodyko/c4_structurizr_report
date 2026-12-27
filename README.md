@@ -8,7 +8,9 @@
 docker compose up -d
 ```
 
-Открыть [http://localhost:8080](http://localhost:8080). Модель: [workspace.dsl](workspace.dsl).
+Открыть [http://localhost:8080](http://localhost:8080). Точка входа модели: [workspace.dsl](workspace.dsl) (`landscape.dsl`, `context.dsl`, `container.dsl`, `styles.dsl`).
+
+**Демо на сцене:** [docs/live-demo.md](docs/live-demo.md) — провалиться внутрь (double-click), на C3 без периметра с C2. Закладка: `http://localhost:8080/workspace/1/diagrams#SystemContext`.
 
 Экспорт в Mermaid / PlantUML (для слайдов или GitHub):
 

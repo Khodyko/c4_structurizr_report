@@ -174,24 +174,44 @@ Simon Brown, Leanpub, гл. 3.5 (Financial Risk System).
 
 ---
 
-## Блок 5. Демо Structurizr (~25 мин)
+## Блок 5. Structurizr intro + демо
 
-### Слайд 23 — Live demo
+*В деке `c4-presentation` (актуальная нумерация): слайды 18–19 — знакомство; **20** — workspace; **21** — как посмотреть (план); финальные слайды в деке не добавляем.*
 
-- Заглушка: IDE + Structurizr Lite
-- Файл: `workspace.dsl`, домен «Система заказов»
+### Слайд 20 — Из чего состоит workspace
 
-### Live (без нумерации слайдов)
+- Слева: укороченный фрагмент `workspace.dsl` (`workspace`, `model`, `views`, три view с `include *`)
+- Справа: таблица ключевых слов (`workspace`, `model`, `views`, `include *`, `!identifiers hierarchical`)
+- Источник: docs.structurizr.com/dsl/tutorial
+- *Устно (~1,5 мин):* scope view; model ≠ раскладка; детали — в live
 
-1. `workspace`, `model`, people, systems, relationships
-2. View: system context
-3. Containers, hierarchical ids
-4. View: containers; implied relationships
-5. Components в API; view
-6. Навигация в Lite (double-click)
-7. *Опционально:* tags / второй view
+### Слайд 21 — Как посмотреть модель
 
-*Запас: скриншоты C1/C2/C3, если Lite недоступен.*
+- `docker compose up` → [http://localhost:8080](http://localhost:8080)
+- **Не** три миниатюры подряд как «всё больше деталей на одном листе»
+- **Провалиться внутрь:** System Context → двойной клик «Система заказов» → контейнеры → двойной клик «Order API» → компоненты; назад по навигации
+- Playground, экспорт в `diagrams/`, [example-order-system.md](example-order-system.md)
+- *Устно:* это та же метафора «карты», что на слайдах C1–C3; переход к live
+
+### Live (без слайда)
+
+- Structurizr Lite + по желанию IDE (`workspace.dsl`, домен «Система заказов»)
+
+### Live — главная линия (навигация)
+
+1. Открыть только **System Context**
+2. Устно: уровни C4 — **разные экраны внутри одной модели**, не наращивание деталей на плохой «общей» схеме
+3. **Двойной клик** по «Система заказов» → container view
+4. **Двойной клик** по «Order API» → component view (C3 только для API)
+5. Вернуться на контекст (назад / выбор view)
+6. *Коротко в IDE:* в `workspace.dsl` три view — три «окна» в ту же модель, не три несвязанные картинки
+
+### Live — по желанию (углубление в DSL)
+
+- `model`, people, `!identifiers hierarchical`, implied relationships
+- Tags / styles или второй view
+
+*Запас: экспорт `diagrams/structurizr-*.mmd`, если Lite недоступен.*
 
 ---
 

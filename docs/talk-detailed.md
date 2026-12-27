@@ -184,14 +184,16 @@
 
 **Мост к финалу:** на живом примере «Система заказов».
 
+**Акцент для зала:** не показываем подряд C1, C2 и C3 как «на том же листе добавили ещё блоков». Показываем **проваливание внутрь**: на контексте видна система как один блок → двойной клик → внутри контейнеры → двойной клик по API → внутри компоненты. Три view в DSL — три окна в одну модель, а не три независимые схемы.
+
 | Поинт |
 |--------|
-| `workspace` → `model` → `views` |
-| C1: `systemContext`, `include *` |
-| C2: containers, `!identifiers hierarchical` |
-| Implied relationships: связь к контейнеру → на context к системе |
-| C3: component view для API |
-| Lite: двойной клик context → container |
+| Lite: начать с **System Context**, не с ленты миниатюр |
+| Двойной клик: система → container view; **Order API** → component view |
+| Назад: навигация Lite / смена view — «карта», не новый уровень детализации на старом холсте |
+| Устно связать со слайдами C1–C3: zoom внутрь, не «choose your adventure» |
+| Коротко в IDE: `workspace` → `model` → `views` (три view с `include *`) |
+| По желанию: `!identifiers hierarchical`, implied relationships (контейнер на C1 → система) |
 | Опционально: tags/styles или view на внешние интеграции |
 
 ---

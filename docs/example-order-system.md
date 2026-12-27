@@ -68,6 +68,16 @@ Container ≠ Docker. Деплой в модель не включаем.
 
 ---
 
+## Демо в Structurizr Lite
+
+Запуск и пошаговый сценарий: [live-demo.md](live-demo.md).
+
+Кратко: старт с **System Context**, double-click **Система заказов** → **Order API**, назад клавишей **`b`**.
+
+Views в `workspace.dsl` ужаты для ощущения «окна внутрь»: на **Containers** и **Components-API** нет внешних систем (они только на C1).
+
+---
+
 ## Артефакты в репозитории
 
 | Файл | Роль |
