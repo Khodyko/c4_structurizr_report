@@ -1,101 +1,61 @@
-# Пример для доклада: «Система заказов»
+# Пример для доклада: «Система заказов» (минимальная модель)
 
-Гипотетический продукт для C4 и Structurizr DSL. **Исходного кода нет** — только модель (`workspace.dsl`) и плохая схема для слайдов.
-
----
+Учебный домен для C4 и Structurizr DSL. Исходного кода нет — только текст модели в git.
 
 ## Назначение
 
-Интернет-магазин: оформление и сопровождение заказа до передачи в доставку.
-
-**В модели:** жизненный цикл заказа, интеграции, внутренняя структура API.  
-**Вне модели:** каталог товаров, биллинг, полная админка.
-
----
+Клиент оформляет заказ через веб; Order API сохраняет данные и инициирует оплату во внешнем шлюзе.
 
 ## C1 — Context
 
 | Элемент | Тип |
 |---------|-----|
 | Клиент | person |
-| Оператор поддержки | person |
 | Система заказов | software system (наша) |
-| Платёжный шлюз | external |
-| Склад (WMS) | external |
-| Служба доставки | external |
-| Сервис уведомлений | external |
+| Платёжный шлюз | external (`archetypes.externalSystem`) |
 
-Примеры подписей на связях: оформляет заказ, оплачивает, резервирует товар, создаёт доставку, шлёт уведомление.
-
----
+Файлы: [model/landscape.dsl](../model/landscape.dsl), [model/context.dsl](../model/context.dsl).
 
 ## C2 — Containers
 
-Внутри **Системы заказов**:
-
-| Контейнер | Технология |
+| Контейнер | Назначение |
 |-----------|------------|
-| Веб-приложение | HTTPS, UI для клиента и поддержки |
-| Order API | Spring Boot, JSON/HTTPS |
-| PostgreSQL | Заказы, статусы |
-| Redis | Кэш статуса заказа, идемпотентность |
-| Kafka | События заказа |
+| Веб-приложение | UI |
+| Order API | Сценарии заказа |
+| PostgreSQL | Данные (`archetypes.datastore`, тег Database) |
 
-Связи: клиент и оператор → Web → API; API → PostgreSQL, Redis, Kafka; API → внешние системы (HTTP/API).
+Файл: [model/containers.dsl](../model/containers.dsl). View: `Containers` в [views/c4-views.dsl](../views/c4-views.dsl).
 
-Container ≠ Docker. Деплой в модель не включаем.
-
----
-
-## C3 — Components (только Order API)
+## C3 — Components (Order API)
 
 | Компонент | Назначение |
 |-----------|------------|
 | OrderController | REST |
-| OrderApplicationService | Сценарии заказа |
-| OrderRepository | PostgreSQL |
-| OrderCacheAccess | Redis |
-| OrderEventPublisher | Kafka |
-| IntegrationGateway | Исходящие вызовы: оплата, склад, доставка, уведомления |
+| OrderService | Сценарии |
 
-Остальные контейнеры на C3 не раскрываем.
+View: `Components-API` (scope `orders.api`).
 
----
+## C4 — Code (классы в model)
 
-## C4 — Code
+| Элемент | Назначение |
+|---------|------------|
+| CreateOrderRequest | DTO тела запроса |
+| OrderValidator | Валидация DTO |
+| OrderRepository | Сохранение в БД |
 
-Не моделируем. При необходимости — IDE / UML отдельно.
+View: `Code-API`. На C3 валидатор, DTO и репозиторий скрыты через `exclude` во view.
 
----
+## Документация и решения
 
-## Демо в Structurizr Lite
+- Markdown: [docs/index.md](index.md), [docs/integration/payment.md](integration/payment.md) — `!docs docs`.
+- ADR: [decisions/](../decisions/) — `!adrs decisions`.
 
-Запуск и пошаговый сценарий: [live-demo.md](live-demo.md).
+## Демо в Structurizr local
 
-Кратко: старт с **System Context**, double-click **Система заказов** → **Order API**, назад клавишей **`b`**.
+```bash
+docker compose up -d
+```
 
-Views в `workspace.dsl` ужаты для ощущения «окна внутрь»: на **Containers** и **Components-API** нет внешних систем (они только на C1).
+[http://localhost:8080/workspace/1/diagrams#SystemContext](http://localhost:8080/workspace/1/diagrams#SystemContext)
 
----
-
-## Артефакты в репозитории
-
-| Файл | Роль |
-|------|------|
-| `workspace.dsl` | Модель и views |
-| `diagrams/` | Экспорт Mermaid и C4-PlantUML (SystemContext, Containers, Components-API) |
-| `img/image.png` | Плохая схема (всё на одном листе, те же сущности) |
-| `img/simon-brown-workshop-sketch.jpg` | Фото схемы с воркшопа (Financial Risk System); источник: Simon Brown, *Visualising Software Architecture*, гл. 3.5 |
-| `img/gallery-*.jpg` | Шесть антипаттернов гл. 3.5 (превью Leanpub): shopping-list, boxes-and-no-lines, functional-view, airline-route-map, generically-true, choose-your-own-adventure |
-| `drawio/c1-context-legend.drawio` | Легенда элементов C1 (фирменный синий `#2666C7`, связи `#EB3366`) |
-| `presentation/c1-context-legend.png` | Экспорт легенды на слайд `c4_slide_c1_legend` |
-| `drawio/c2-containers-legend.drawio` | Легенда элементов C2 (фирменный `#2666C7`) |
-| `presentation/c2-containers-legend.png` | Экспорт на слайд `c4_slide_c2_containers` |
-| `drawio/c3-components-legend.drawio` | Легенда C3: компонент `#85BBF0`, граница контейнера, периметр C1/C2 |
-| `presentation/c3-components-legend.png` | Экспорт на слайд `SLIDES_API803840701_0` (после C2) |
-| `drawio/c4-code-legend.drawio` | Справочник UML Class: класс, интерфейс, пакет + 6 типов связей |
-| `presentation/c4-code-legend.png` | Экспорт на слайд `SLIDES_API177644840_0` (после C3) |
-| `docker compose up` | Structurizr local на :8080 |
-| `.cursor/mcp.json` | MCP Structurizr для Cursor |
-
-structurizr-java и репозиторий сервиса — за рамками доклада.
+Сценарий на сцене: [live-demo.md](live-demo.md).

@@ -30,3 +30,127 @@
 2026-12-27T11:12:40.498Z  INFO 1 --- [SpringApplicationShutdownHook] com.structurizr.server.AbstractServer    : ********************************************************
 2026-12-27T11:12:40.498Z  INFO 1 --- [SpringApplicationShutdownHook] com.structurizr.server.AbstractServer    :  Stopping Structurizr
 2026-12-27T11:12:40.498Z  INFO 1 --- [SpringApplicationShutdownHook] com.structurizr.server.AbstractServer    : ********************************************************
+2026-12-27T13:33:24.165Z  INFO 1 --- [main] com.structurizr.server.Local             : ***********************************************************************************
+2026-12-27T13:33:24.167Z  INFO 1 --- [main] com.structurizr.server.Local             :   _____ _                   _              _          
+2026-12-27T13:33:24.167Z  INFO 1 --- [main] com.structurizr.server.Local             :  / ____| |                 | |            (_)         
+2026-12-27T13:33:24.167Z  INFO 1 --- [main] com.structurizr.server.Local             : | (___ | |_ _ __ _   _  ___| |_ _   _ _ __ _ _____ __ 
+2026-12-27T13:33:24.167Z  INFO 1 --- [main] com.structurizr.server.Local             :  \___ \| __| '__| | | |/ __| __| | | | '__| |_  / '__|
+2026-12-27T13:33:24.167Z  INFO 1 --- [main] com.structurizr.server.Local             :  ____) | |_| |  | |_| | (__| |_| |_| | |  | |/ /| |   
+2026-12-27T13:33:24.167Z  INFO 1 --- [main] com.structurizr.server.Local             : |_____/ \__|_|   \__,_|\___|\__|\__,_|_|  |_/___|_|   
+2026-12-27T13:33:24.167Z  INFO 1 --- [main] com.structurizr.server.Local             :                                                       
+2026-12-27T13:33:24.168Z  INFO 1 --- [main] com.structurizr.server.Local             : Local v2026.10.26
+2026-12-27T13:33:24.168Z  INFO 1 --- [main] com.structurizr.server.Local             : ***********************************************************************************
+2026-12-27T13:33:24.169Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.authentication: none
+2026-12-27T13:33:24.169Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.autorefreshinterval: 0
+2026-12-27T13:33:24.169Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.autosaveinterval: 5000
+2026-12-27T13:33:24.169Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.cache: none
+2026-12-27T13:33:24.169Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.data: file
+2026-12-27T13:33:24.169Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.datadirectory: /usr/local/structurizr
+2026-12-27T13:33:24.169Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.debug: false
+2026-12-27T13:33:24.169Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.editable: true
+2026-12-27T13:33:24.169Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.logging.filename: /usr/local/structurizr/.structurizr/logs/structurizr.log
+2026-12-27T13:33:24.170Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.network.timeout: 60000
+2026-12-27T13:33:24.170Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.network.urls.allowed: .*
+2026-12-27T13:33:24.170Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.search: lucene
+2026-12-27T13:33:24.170Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.themes: /usr/local/structurizr/themes/
+2026-12-27T13:33:24.170Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.workspace.maxsize: 1MB
+2026-12-27T13:33:24.170Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.workspace.threads: 10
+2026-12-27T13:33:24.170Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.workspaces: 1
+2026-12-27T13:33:24.170Z  INFO 1 --- [main] com.structurizr.server.Local             : ***********************************************************************************
+2026-12-27T13:33:24.170Z  INFO 1 --- [main] com.structurizr.server.Local             : Themes:
+2026-12-27T13:33:24.171Z  INFO 1 --- [main] com.structurizr.server.Local             : ***********************************************************************************
+2026-12-27T13:50:26.147Z  INFO 1 --- [SpringApplicationShutdownHook] com.structurizr.server.AbstractServer    : ********************************************************
+2026-12-27T13:50:26.147Z  INFO 1 --- [SpringApplicationShutdownHook] com.structurizr.server.AbstractServer    :  Stopping Structurizr
+2026-12-27T13:50:26.147Z  INFO 1 --- [SpringApplicationShutdownHook] com.structurizr.server.AbstractServer    : ********************************************************
+2026-12-27T13:50:32.182Z  INFO 1 --- [main] com.structurizr.server.Local             : ***********************************************************************************
+2026-12-27T13:50:32.184Z  INFO 1 --- [main] com.structurizr.server.Local             :   _____ _                   _              _          
+2026-12-27T13:50:32.184Z  INFO 1 --- [main] com.structurizr.server.Local             :  / ____| |                 | |            (_)         
+2026-12-27T13:50:32.184Z  INFO 1 --- [main] com.structurizr.server.Local             : | (___ | |_ _ __ _   _  ___| |_ _   _ _ __ _ _____ __ 
+2026-12-27T13:50:32.184Z  INFO 1 --- [main] com.structurizr.server.Local             :  \___ \| __| '__| | | |/ __| __| | | | '__| |_  / '__|
+2026-12-27T13:50:32.184Z  INFO 1 --- [main] com.structurizr.server.Local             :  ____) | |_| |  | |_| | (__| |_| |_| | |  | |/ /| |   
+2026-12-27T13:50:32.184Z  INFO 1 --- [main] com.structurizr.server.Local             : |_____/ \__|_|   \__,_|\___|\__|\__,_|_|  |_/___|_|   
+2026-12-27T13:50:32.184Z  INFO 1 --- [main] com.structurizr.server.Local             :                                                       
+2026-12-27T13:50:32.185Z  INFO 1 --- [main] com.structurizr.server.Local             : Local v2026.10.26
+2026-12-27T13:50:32.185Z  INFO 1 --- [main] com.structurizr.server.Local             : ***********************************************************************************
+2026-12-27T13:50:32.185Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.authentication: none
+2026-12-27T13:50:32.186Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.autorefreshinterval: 0
+2026-12-27T13:50:32.186Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.autosaveinterval: 5000
+2026-12-27T13:50:32.186Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.cache: none
+2026-12-27T13:50:32.186Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.data: file
+2026-12-27T13:50:32.186Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.datadirectory: /usr/local/structurizr
+2026-12-27T13:50:32.186Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.debug: false
+2026-12-27T13:50:32.186Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.editable: true
+2026-12-27T13:50:32.187Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.logging.filename: /usr/local/structurizr/.structurizr/logs/structurizr.log
+2026-12-27T13:50:32.187Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.network.timeout: 60000
+2026-12-27T13:50:32.187Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.network.urls.allowed: .*
+2026-12-27T13:50:32.187Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.search: lucene
+2026-12-27T13:50:32.187Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.themes: /usr/local/structurizr/themes/
+2026-12-27T13:50:32.187Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.workspace.maxsize: 1MB
+2026-12-27T13:50:32.187Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.workspace.threads: 10
+2026-12-27T13:50:32.187Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.workspaces: 1
+2026-12-27T13:50:32.188Z  INFO 1 --- [main] com.structurizr.server.Local             : ***********************************************************************************
+2026-12-27T13:50:32.188Z  INFO 1 --- [main] com.structurizr.server.Local             : Themes:
+2026-12-27T13:50:32.188Z  INFO 1 --- [main] com.structurizr.server.Local             : ***********************************************************************************
+2026-12-27T14:01:00.968Z ERROR 1 --- [http-nio-8080-exec-8] c.s.s.w.a.AbstractWorkspaceApiController : com.structurizr.server.component.workspace.WorkspaceComponentException: com.structurizr.dsl.StructurizrDslParserException: Unexpected tokens (expected: archetypes, !identifiers, group, person, softwareSystem, deploymentEnvironment, element, ->) at line 21 of /usr/local/structurizr/workspace.dsl: views {
+2026-12-27T14:01:40.241Z  INFO 1 --- [SpringApplicationShutdownHook] com.structurizr.server.AbstractServer    : ********************************************************
+2026-12-27T14:01:40.241Z  INFO 1 --- [SpringApplicationShutdownHook] com.structurizr.server.AbstractServer    :  Stopping Structurizr
+2026-12-27T14:01:40.241Z  INFO 1 --- [SpringApplicationShutdownHook] com.structurizr.server.AbstractServer    : ********************************************************
+2026-12-27T14:01:43.239Z  INFO 1 --- [main] com.structurizr.server.Local             : ***********************************************************************************
+2026-12-27T14:01:43.241Z  INFO 1 --- [main] com.structurizr.server.Local             :   _____ _                   _              _          
+2026-12-27T14:01:43.241Z  INFO 1 --- [main] com.structurizr.server.Local             :  / ____| |                 | |            (_)         
+2026-12-27T14:01:43.241Z  INFO 1 --- [main] com.structurizr.server.Local             : | (___ | |_ _ __ _   _  ___| |_ _   _ _ __ _ _____ __ 
+2026-12-27T14:01:43.241Z  INFO 1 --- [main] com.structurizr.server.Local             :  \___ \| __| '__| | | |/ __| __| | | | '__| |_  / '__|
+2026-12-27T14:01:43.241Z  INFO 1 --- [main] com.structurizr.server.Local             :  ____) | |_| |  | |_| | (__| |_| |_| | |  | |/ /| |   
+2026-12-27T14:01:43.242Z  INFO 1 --- [main] com.structurizr.server.Local             : |_____/ \__|_|   \__,_|\___|\__|\__,_|_|  |_/___|_|   
+2026-12-27T14:01:43.242Z  INFO 1 --- [main] com.structurizr.server.Local             :                                                       
+2026-12-27T14:01:43.242Z  INFO 1 --- [main] com.structurizr.server.Local             : Local v2026.10.26
+2026-12-27T14:01:43.242Z  INFO 1 --- [main] com.structurizr.server.Local             : ***********************************************************************************
+2026-12-27T14:01:43.243Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.authentication: none
+2026-12-27T14:01:43.243Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.autorefreshinterval: 0
+2026-12-27T14:01:43.243Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.autosaveinterval: 5000
+2026-12-27T14:01:43.243Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.cache: none
+2026-12-27T14:01:43.243Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.data: file
+2026-12-27T14:01:43.243Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.datadirectory: /usr/local/structurizr
+2026-12-27T14:01:43.244Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.debug: false
+2026-12-27T14:01:43.244Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.editable: true
+2026-12-27T14:01:43.244Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.logging.filename: /usr/local/structurizr/.structurizr/logs/structurizr.log
+2026-12-27T14:01:43.244Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.network.timeout: 60000
+2026-12-27T14:01:43.244Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.network.urls.allowed: .*
+2026-12-27T14:01:43.244Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.search: lucene
+2026-12-27T14:01:43.244Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.themes: /usr/local/structurizr/themes/
+2026-12-27T14:01:43.244Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.workspace.maxsize: 1MB
+2026-12-27T14:01:43.245Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.workspace.threads: 10
+2026-12-27T14:01:43.245Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.workspaces: 1
+2026-12-27T14:01:43.245Z  INFO 1 --- [main] com.structurizr.server.Local             : ***********************************************************************************
+2026-12-27T14:01:43.245Z  INFO 1 --- [main] com.structurizr.server.Local             : Themes:
+2026-12-27T14:01:43.245Z  INFO 1 --- [main] com.structurizr.server.Local             : ***********************************************************************************
+2026-12-27T14:01:53.000Z  WARN 1 --- [pool-4-thread-1] c.s.server.web.search.SearchIndexer      : Error indexing workspace with ID 1
+
+com.structurizr.server.component.workspace.WorkspaceComponentException: com.structurizr.dsl.StructurizrDslParserException: Unexpected tokens (expected: archetypes, !identifiers, group, person, softwareSystem, deploymentEnvironment, element, ->) at line 21 of /usr/local/structurizr/workspace.dsl: views {
+	at com.structurizr.server.component.workspace.LocalFileSystemWorkspaceAdapter.loadWorkspace(LocalFileSystemWorkspaceAdapter.java:70) ~[!/:2026.10.26]
+	at com.structurizr.server.component.workspace.LocalFileSystemWorkspaceAdapter.getWorkspace(LocalFileSystemWorkspaceAdapter.java:151) ~[!/:2026.10.26]
+	at com.structurizr.server.component.workspace.WorkspaceComponentImpl.getWorkspace(WorkspaceComponentImpl.java:206) ~[!/:2026.10.26]
+	at com.structurizr.server.web.search.SearchIndexer.lambda$rebuildSearchIndex$0(SearchIndexer.java:52) ~[!/:2026.10.26]
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source) ~[na:na]
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source) ~[na:na]
+	at java.base/java.lang.Thread.run(Unknown Source) ~[na:na]
+Caused by: com.structurizr.dsl.StructurizrDslParserException: Unexpected tokens (expected: archetypes, !identifiers, group, person, softwareSystem, deploymentEnvironment, element, ->) at line 21 of /usr/local/structurizr/workspace.dsl: views {
+	at com.structurizr.dsl.StructurizrDslParser.parse(StructurizrDslParser.java:1369) ~[structurizr-dsl-6.2.4.jar!/:6.2.4]
+	at com.structurizr.dsl.StructurizrDslParser.parse(StructurizrDslParser.java:188) ~[structurizr-dsl-6.2.4.jar!/:6.2.4]
+	at com.structurizr.server.component.workspace.LocalFileSystemWorkspaceAdapter.loadWorkspaceFromDsl(LocalFileSystemWorkspaceAdapter.java:113) ~[!/:2026.10.26]
+	at com.structurizr.server.component.workspace.LocalFileSystemWorkspaceAdapter.loadWorkspace(LocalFileSystemWorkspaceAdapter.java:68) ~[!/:2026.10.26]
+	... 8 common frames omitted
+
+2026-12-27T14:02:00.519Z ERROR 1 --- [http-nio-8080-exec-8] c.s.s.w.a.AbstractWorkspaceApiController : com.structurizr.server.component.workspace.WorkspaceComponentException: com.structurizr.dsl.StructurizrDslParserException: Unexpected tokens (expected: archetypes, !identifiers, group, person, softwareSystem, deploymentEnvironment, element, ->) at line 21 of /usr/local/structurizr/workspace.dsl: views {
+2026-12-27T14:03:08.756Z ERROR 1 --- [http-nio-8080-exec-2] c.s.s.w.a.AbstractWorkspaceApiController : com.structurizr.server.component.workspace.WorkspaceComponentException: com.structurizr.dsl.StructurizrDslParserException: Unexpected tokens (expected: !docs, !decisions, group, container, description, tags, url, properties, perspectives, ->) at line 19 of /usr/local/structurizr/workspace.dsl: }}
+2026-12-27T14:04:44.264Z ERROR 1 --- [http-nio-8080-exec-2] c.s.s.w.w.a.DiagramViewerController      : com.structurizr.dsl.StructurizrDslParserException: Unexpected tokens (expected: archetypes, !identifiers, group, person, softwareSystem, deploymentEnvironment, element, ->) at line 14 of /usr/local/structurizr/workspace.dsl: wa-> db "SQL"
+2026-12-27T14:04:46.343Z ERROR 1 --- [http-nio-8080-exec-1] c.s.s.w.w.a.DiagramViewerController      : com.structurizr.dsl.StructurizrDslParserException: Unexpected tokens (expected: archetypes, !identifiers, group, person, softwareSystem, deploymentEnvironment, element, ->) at line 14 of /usr/local/structurizr/workspace.dsl: wa-> db "SQL"
+2026-12-27T14:04:49.897Z ERROR 1 --- [http-nio-8080-exec-7] c.s.s.w.a.AbstractWorkspaceApiController : com.structurizr.server.component.workspace.WorkspaceComponentException: com.structurizr.dsl.StructurizrDslParserException: Unexpected tokens (expected: archetypes, !identifiers, group, person, softwareSystem, deploymentEnvironment, element, ->) at line 14 of /usr/local/structurizr/workspace.dsl: wa-> db "SQL"
+2026-12-27T14:05:18.635Z ERROR 1 --- [http-nio-8080-exec-3] c.s.s.w.a.AbstractWorkspaceApiController : com.structurizr.server.component.workspace.WorkspaceComponentException: com.structurizr.dsl.StructurizrDslParserException: Unexpected tokens (expected: archetypes, !identifiers, group, person, softwareSystem, deploymentEnvironment, element, ->) at line 14 of /usr/local/structurizr/workspace.dsl: ss.wa-> ss.db "SQL"
+2026-12-27T14:06:05.322Z ERROR 1 --- [http-nio-8080-exec-9] c.s.s.w.a.AbstractWorkspaceApiController : com.structurizr.server.component.workspace.WorkspaceComponentException: com.structurizr.dsl.StructurizrDslParserException: Unexpected tokens (expected: !docs, !decisions, group, container, description, tags, url, properties, perspectives, ->) at line 12 of /usr/local/structurizr/workspace.dsl: wa-> db "SQL"
+2026-12-27T14:06:43.900Z ERROR 1 --- [http-nio-8080-exec-2] c.s.s.w.w.a.DiagramViewerController      : com.structurizr.dsl.StructurizrDslParserException: The source element "wa" does not exist at line 15 of /usr/local/structurizr/workspace.dsl: wa -> db "SQL"
+2026-12-27T14:34:30.570Z ERROR 1 --- [http-nio-8080-exec-8] c.s.s.w.w.a.DiagramViewerController      : com.structurizr.dsl.StructurizrDslParserException: Unexpected tokens (expected: name, description, properties, !docs, !decisions, !identifiers, !impliedRelationships, model, views, configuration) at line 28 of /usr/local/structurizr/workspace.dsl: styles {
+2026-12-27T14:53:09.179Z  WARN 1 --- [http-nio-8080-exec-1] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'workspaceId': Failed to convert value of type 'java.lang.String' to required type 'long'; For input string: "explore"]
+2026-12-27T15:26:19.180Z ERROR 1 --- [http-nio-8080-exec-8] c.s.s.w.w.a.DiagramViewerController      : com.structurizr.dsl.StructurizrDslParserException: The container "orders.api1" does not exist at line 18 of /usr/local/structurizr/views/c4-views.dsl: component orders.api1 "Components-API" "C3: внутренности Order API" { at line 16 of /usr/local/structurizr/workspace.dsl: !include views/c4-views.dsl

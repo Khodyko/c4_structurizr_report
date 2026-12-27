@@ -1,0 +1,31 @@
+<code_scheme name="Project" version="173">
+  <StructurizrCodeStyleSettings>
+    <option name="BLANK_LINES_AROUND_BLOCK" value="0" />
+    <option name="BLANK_LINES_AFTER_MODEL_ELEMENTS" value="0" />
+    <option name="BLANK_LINES_BEFORE_VIEWS" value="0" />
+    <option name="SPACE_BEFORE_LBRACE" value="true" />
+    <option name="SPACE_BEFORE_ARROW" value="false" />
+    <option name="SPACE_AFTER_ARROW" value="true" />
+    <option name="WRAP_LONG_LINES" value="false" />
+    <option name="ALIGN_MULTILINE_PARAMETERS" value="false" />
+    <option name="KEEP_LINE_BREAKS" value="false" />
+    <option name="LBRACE_ON_NEXT_LINE" value="false" />
+    <option name="RBRACE_ON_OWN_LINE" value="false" />
+    <option name="ALIGN_PROPERTY_VALUES" value="false" />
+    <option name="PROPERTY_VALUE_ON_SAME_LINE" value="true" />
+  </StructurizrCodeStyleSettings>
+  <codeStyleSettings language="JAVA">
+    <option name="DO_NOT_FORMAT">
+      <list>
+        <fileSet type="globPattern" pattern="*.dsl" />
+      </list>
+    </option>
+  </codeStyleSettings>
+  <codeStyleSettings language="Structurizr">
+    <indentOptions>
+      <option name="INDENT_SIZE" value="4" />
+      <option name="TAB_SIZE" value="4" />
+      <option name="USE_TAB_CHARACTER" value="false" />
+    </indentOptions>
+  </codeStyleSettings>
+</code_scheme>

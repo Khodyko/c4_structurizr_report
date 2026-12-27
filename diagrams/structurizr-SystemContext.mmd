@@ -4,26 +4,14 @@ graph LR
   subgraph diagram ["System Context View: Система заказов"]
     style diagram fill:#ffffff,stroke:#ffffff
 
-    1("<div style='font-weight: bold'>Система заказов</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Оформление и сопровождение<br />заказов интернет-магазина</div>")
+    1("<div style='font-weight: bold'>Система заказов</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Оформление заказов<br />интернет-магазина</div>")
     style 1 fill:#ffffff,stroke:#444444,color:#444444
+    12["<div style='font-weight: bold'>Клиент</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Оформляет заказы</div>"]
+    style 12 fill:#ffffff,stroke:#444444,color:#444444
     2("<div style='font-weight: bold'>Платёжный шлюз</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Приём оплаты</div>")
     style 2 fill:#999999,stroke:#6b6b6b,color:#ffffff
-    3("<div style='font-weight: bold'>Склад (WMS)</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Резерв и остатки</div>")
-    style 3 fill:#999999,stroke:#6b6b6b,color:#ffffff
-    4("<div style='font-weight: bold'>Служба доставки</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Создание отгрузки</div>")
-    style 4 fill:#999999,stroke:#6b6b6b,color:#ffffff
-    41["<div style='font-weight: bold'>Клиент</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Оформляет и отслеживает<br />заказы</div>"]
-    style 41 fill:#ffffff,stroke:#444444,color:#444444
-    42["<div style='font-weight: bold'>Оператор поддержки</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Сопровождает заказы</div>"]
-    style 42 fill:#ffffff,stroke:#444444,color:#444444
-    5("<div style='font-weight: bold'>Сервис уведомлений</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>SMS, email, push</div>")
-    style 5 fill:#999999,stroke:#6b6b6b,color:#ffffff
 
+    12-. "<div>Оформляет заказ</div><div style='font-size: 70%'>[HTTPS]</div>" .->1
     1-. "<div>Инициирует оплату</div><div style='font-size: 70%'>[HTTPS]</div>" .->2
-    1-. "<div>Резервирует товар</div><div style='font-size: 70%'>[HTTPS]</div>" .->3
-    1-. "<div>Создаёт доставку</div><div style='font-size: 70%'>[HTTPS]</div>" .->4
-    1-. "<div>Запрашивает уведомления</div><div style='font-size: 70%'>[HTTPS]</div>" .->5
-    41-. "<div>Оформляет и просматривает<br />заказы</div><div style='font-size: 70%'>[HTTPS]</div>" .->1
-    42-. "<div>Сопровождает заказы</div><div style='font-size: 70%'>[HTTPS]</div>" .->1
 
   end

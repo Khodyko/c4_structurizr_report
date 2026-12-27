@@ -176,12 +176,20 @@ Simon Brown, Leanpub, гл. 3.5 (Financial Risk System).
 
 ## Блок 5. Structurizr intro + демо
 
-*В деке `c4-presentation` (актуальная нумерация): слайды 18–19 — знакомство; **20** — workspace; **21** — как посмотреть (план); финальные слайды в деке не добавляем.*
+*В деке `c4-presentation` (актуальная нумерация): **18** — знакомство; **19** — варианты развёртывания; **20** — workspace; **21** — как посмотреть; финальные слайды в деке не добавляем.*
+
+### Слайд 19 (дек) — Варианты развёртывания
+
+- Заголовок: Structurizr · варианты развёртывания workspace
+- **Lite** — Docker-образ для локальной разработки
+- **On-premises** — для совместной работы в команде
+- **Cloud** — облачный сервис (бесплатный и платный тарифы)
+- *Устно (~1 мин):* в демо — Lite; on-premises и Cloud — когда модель не должна жить только на ноутбуке
 
 ### Слайд 20 — Из чего состоит workspace
 
-- Слева: укороченный фрагмент `workspace.dsl` (`workspace`, `model`, `views`, три view с `include *`)
-- Справа: таблица ключевых слов (`workspace`, `model`, `views`, `include *`, `!identifiers hierarchical`)
+- Слева: укороченный фрагмент `workspace.dsl` (`workspace`, `model`, `views`, блок `styles`, три view с `include *`)
+- Справа: таблица ключевых слов (`workspace`, `model`, `views`, `styles`, `include *`, `!identifiers hierarchical`)
 - Источник: docs.structurizr.com/dsl/tutorial
 - *Устно (~1,5 мин):* scope view; model ≠ раскладка; детали — в live
 
@@ -206,10 +214,35 @@ Simon Brown, Leanpub, гл. 3.5 (Financial Risk System).
 5. Вернуться на контекст (назад / выбор view)
 6. *Коротко в IDE:* в `workspace.dsl` три view — три «окна» в ту же модель, не три несвязанные картинки
 
+### Слайд — Синтаксис view
+
+- Заголовок: **Синтаксис view** (`views/`)
+- Шпаргалка: [dsl-views-slide.md](dsl-views-slide.md)
+- На экране:
+  - шаблон `<тип> <scope> "<ключ>" "<описание>" { … }`
+  - таблица: `systemContext` / `container` / `component` + scope (`orders`, `orders.api`)
+  - **`default`** — одна «домашняя» диаграмма, ключ `SystemContext` → `#SystemContext`
+  - **`autoLayout`** — таблица направлений **`lr` | `rl` | `tb` | `bt`**
+  - пример: `container orders` + `include` / `exclude "a -> b"`
+- *Устно:* view не меняет model; координаты после мыши — `workspace.json`
+- В деке `c4-presentation`: слайд **«Синтаксис view»** сразу после Element archetypes (`slide=id.SLIDES_API874521218_0`)
+
+### Слайд — Интересное по DSL (накопительный)
+
+- Заголовок: **Интересное по DSL**
+- Тезисы и фрагменты кода дополняем по ходу live; полный текст: [dsl-interesting.md](dsl-interesting.md)
+- Уже на слайде / в шпаргалке:
+  - **`!element`** — дополнить `orders`, не объявлять систему заново; ID `orders.web`, порядок include
+  - **`container`** — `"Имя" "Описание" "Технология"` (третья строка — technology на C2)
+  - **БД-цилиндр** — не магия PostgreSQL: `datastore` → тег `Database` → `styles.dsl`; аналогия `External`
+- *Устно:* после каждого блока разбора DSL — один-два пункта сюда, без перегруза слайда
+- В деке **последний слайд**: «Интересное по DSL» (`slide=id.SLIDES_API923656132_0`)
+
 ### Live — по желанию (углубление в DSL)
 
 - `model`, people, `!identifiers hierarchical`, implied relationships
 - Tags / styles или второй view
+- Новые тезисы → [dsl-interesting.md](dsl-interesting.md)
 
 *Запас: экспорт `diagrams/structurizr-*.mmd`, если Lite недоступен.*
 

@@ -1,71 +1,119 @@
 {
   "configuration" : { },
   "description" : "Демо для доклада C4 + Structurizr",
-  "documentation" : { },
+  "documentation" : {
+    "decisions" : [ {
+      "content" : "# 1. Record architecture decisions\n\nDate: 2026-12-27\n\n## Status\n\nAccepted\n\n## Context\n\nНужно хранить значимые архитектурные решения рядом с моделью C4, а не только в wiki-картинках.\n\n## Decision\n\nИспользуем формат ADR (adr-tools) в каталоге `decisions/` и подключаем через `!adrs` в `workspace.dsl`.\n\n## Consequences\n\n- Решения видны в Structurizr в разделе **Decisions** и в git diff.\n- Текст ADR можно менять без правки диаграмм.",
+      "date" : "2026-12-27T00:00:00Z",
+      "format" : "Markdown",
+      "id" : "1",
+      "status" : "Accepted",
+      "title" : "Record architecture decisions"
+    }, {
+      "content" : "# 2. Оплата через внешний платёжный шлюз\n\nDate: 2026-12-27\n\n## Status\n\nAccepted\n\n## Context\n\nПриём платежей регулируется и требует PCI; своя реализация внутри «Системы заказов» нецелесообразна.\n\n## Decision\n\nOrder API вызывает внешний **Платёжный шлюз** (`payments` в модели) по HTTPS.\n\n## Consequences\n\n- На C1 видна интеграция с внешней системой.\n- На C2/C3 шлюз скрыт через `exclude` во view — фокус на внутренней структуре.\n- При смене формулировки решения правим этот файл; view в `views/c4-views.dsl` не трогаем.",
+      "date" : "2026-12-27T00:00:00Z",
+      "format" : "Markdown",
+      "id" : "2",
+      "status" : "Accepted",
+      "title" : "Оплата через внешний платёжный шлюз"
+    } ],
+    "sections" : [ {
+      "content" : "# Интересное по DSL\n\nНакопительный слайд доклада: короткие тезисы для озвучки. Код на экране — укороченные фрагменты из репозитория.\n\nДомен: **«Система заказов»**. Файлы: `model/`, [workspace.dsl](../workspace.dsl).\n\n---\n\n## `!element` — дополнение существующей системы\n\n**Тезисы**\n\n- Систему **не объявляют второй раз**: в [landscape.dsl](../model/landscape.dsl) уже есть `orders = softwareSystem …`\n- **`!element orders { … }`** = открыть существующий элемент и добавить дочерние (контейнеры, компоненты)\n- Локальные имена `web`, `api` при `!identifiers hierarchical` → **`orders.web`**, **`orders.api`**\n- Порядок `!include`: landscape → [containers.dsl](../model/containers.dsl) → [context.dsl](../model/context.dsl) (в context уже `customer -> orders.web`)\n- *Устно:* несколько файлов — удобство и зависимости; Structurizr не требует именно `landscape.dsl`\n\n**На слайде (код)**\n\n```dsl\norders = softwareSystem \"Система заказов\" \"…\"   // landscape.dsl\n\n!element orders {\n    web = container \"Веб-приложение\" \"UI для клиента\" \"HTTPS\"\n}\n```\n\n---\n\n## Синтаксис `container`\n\n**Тезисы**\n\n- **`id = container \"Имя\" \"Описание\" \"Технология\"`** — три строки в кавычках подряд\n- 1-я — подпись на диаграмме; 2-я — описание (подсказки в UI); 3-я — **technology** (стек/протокол на C2)\n- Контейнер C4 — отдельно развёртываемый/логический блок (UI, API, БД), не класс в коде\n- *Устно:* третья кавычка в DSL не всегда обязательна, в демо заполняем для наглядности на Containers\n\n**На слайде (код)**\n\n```dsl\nweb = container \"Веб-приложение\" \"UI для клиента\" \"HTTPS\"\napi = container \"Order API\" \"Сценарии заказа\" \"Spring Boot\"\n```\n\nИсточник: [model/containers.dsl](../model/containers.dsl).\n\n---\n\n## БД выглядит иначе: `datastore` → тег → стиль\n\n**Тезисы**\n\n- Отдельного архетипа «database» нет; в демо БД объявлена как **`datastore`** ([containers.dsl](../model/containers.dsl))\n- Архетип `datastore` = обычный **`container`** + тег **`Database`** ([archetypes.dsl](../model/archetypes.dsl))\n- **`web` / `api`** — `container` без этого тега → скруглённый прямоугольник (`element \"Element\"` в [styles.dsl](../views/styles.dsl))\n- Цилиндр на диаграмме даёт не PostgreSQL и не имя архетипа, а **`element \"Database\" { shape Cylinder }`** во **views**\n- Без архетипа: `db = container \"PostgreSQL\" \"…\"` выглядел бы как остальные контейнеры, пока не добавишь `tags \"Database\"` или свой стиль\n- *Устно:* модель = семантика и теги; картинка = `styles.dsl`; то же для `externalSystem` → `External` → серый фон\n\n**На слайде (цепочка)**\n\n`datastore` (архетип) → `tags \"Database\"` (model) → `shape Cylinder` (views)\n\n**На слайде (код)**\n\n```dsl\ndb = datastore \"PostgreSQL\" \"Заказы и статусы\"\n\ndatastore = container { tags \"Database\" }   // archetypes.dsl\n\nelement \"Database\" { shape Cylinder }     // styles.dsl\n```\n\n---\n\n<!-- Дальше добавлять блоки ## … по мере разбора DSL -->",
+      "filename" : "dsl-interesting.md",
+      "format" : "Markdown",
+      "order" : 1,
+      "title" : ""
+    }, {
+      "content" : "# Пример для доклада: «Система заказов» (минимальная модель)\n\nУчебный домен для C4 и Structurizr DSL. Исходного кода нет — только текст модели в git.\n\n## Назначение\n\nКлиент оформляет заказ через веб; Order API сохраняет данные и инициирует оплату во внешнем шлюзе.\n\n## C1 — Context\n\n| Элемент | Тип |\n|---------|-----|\n| Клиент | person |\n| Система заказов | software system (наша) |\n| Платёжный шлюз | external (`archetypes.externalSystem`) |\n\nФайлы: [model/landscape.dsl](../model/landscape.dsl), [model/context.dsl](../model/context.dsl).\n\n## C2 — Containers\n\n| Контейнер | Назначение |\n|-----------|------------|\n| Веб-приложение | UI |\n| Order API | Сценарии заказа |\n| PostgreSQL | Данные (`archetypes.datastore`, тег Database) |\n\nФайл: [model/containers.dsl](../model/containers.dsl). View: `Containers` в [views/c4-views.dsl](../views/c4-views.dsl).\n\n## C3 — Components (Order API)\n\n| Компонент | Назначение |\n|-----------|------------|\n| OrderController | REST |\n| OrderService | Сценарии |\n\nView: `Components-API` (scope `orders.api`).\n\n## C4 — Code (классы в model)\n\n| Элемент | Назначение |\n|---------|------------|\n| CreateOrderRequest | DTO тела запроса |\n| OrderValidator | Валидация DTO |\n| OrderRepository | Сохранение в БД |\n\nView: `Code-API`. На C3 валидатор, DTO и репозиторий скрыты через `exclude` во view.\n\n## Документация и решения\n\n- Markdown: [docs/index.md](index.md), [docs/integration/payment.md](integration/payment.md) — `!docs docs`.\n- ADR: [decisions/](../decisions/) — `!adrs decisions`.\n\n## Демо в Structurizr local\n\n```bash\ndocker compose up -d\n```\n\n[http://localhost:8080/workspace/1/diagrams#SystemContext](http://localhost:8080/workspace/1/diagrams#SystemContext)\n\nСценарий на сцене: [live-demo.md](live-demo.md).",
+      "filename" : "example-order-system.md",
+      "format" : "Markdown",
+      "order" : 2,
+      "title" : ""
+    }, {
+      "content" : "# Система заказов\n\nУчебная модель для доклада **C4 + Structurizr**.\n\nИнтернет-магазин: клиент оформляет заказ через веб-интерфейс; оплата уходит во внешний платёжный шлюз.\n\n- Модель и диаграммы: `workspace.dsl`, каталоги `model/` и `views/`.\n- Интеграция с оплатой: [integration/payment.md](integration/payment.md) и ADR в `decisions/`.",
+      "filename" : "index.md",
+      "format" : "Markdown",
+      "order" : 3,
+      "title" : ""
+    }, {
+      "content" : "# Live-демо Structurizr: провалиться внутрь\n\nМинимальная модель «Система заказов». Views в [views/c4-views.dsl](../views/c4-views.dsl); сборка — [workspace.dsl](../workspace.dsl) и каталоги `model/`, `docs/`, `decisions/`.\n\nКарта тем: [structurizr-teaching-map.md](structurizr-teaching-map.md). Тезисы по файлам: [structurizr-teaching-notes.md](structurizr-teaching-notes.md).\n\n## Подготовка\n\n```bash\ndocker compose up -d\n```\n\nЗакладка: [http://localhost:8080/workspace/1/diagrams#SystemContext](http://localhost:8080/workspace/1/diagrams#SystemContext)\n\n## На сцене (~5–7 мин)\n\n| Шаг | Действие | Что сказать залу |\n|-----|----------|------------------|\n| 1 | Показать дерево в IDE: `model/`, `views/`, `docs/`, `decisions/` | Одна модель в git, файлы по смыслу; порядок `!include` в `workspace.dsl` |\n| 2 | Открыть **System Context** | C1: клиент, наша система, платёжный шлюз |\n| 3 | Двойной клик по **Система заказов** | Новый экран, не «добавили блоки на старый лист» |\n| 4 | На C2: web, api, PostgreSQL | Внешний шлюз и человек здесь убраны через `exclude` во view |\n| 5 | Двойной клик по **Order API** | C3: компоненты API + БД |\n| 5а | Открыть **Code-API** | C4: Controller → Validator → DTO → Service → Repository → БД |\n| 6 | **Documentation** / **Decisions** в summary | Текст рядом с диаграммами, не в отдельной wiki |\n| 7 | Назад / **`b`** | Карта, не три несвязанные картинки |\n\n## Учебные правки (~2 мин)\n\n| Что меняем | Файл | Эффект |\n|------------|------|--------|\n| Подпись связи с оплатой | [model/context.dsl](../model/context.dsl) | F5 — обновятся C1 (и другие view, где связь не excluded) |\n| Текст решения про оплату | [decisions/0002-payment-via-external-gateway.md](../decisions/0002-payment-via-external-gateway.md) | Только раздел Decisions; view не трогаем |\n| Состав экрана C2 | [views/c4-views.dsl](../views/c4-views.dsl) | Меняется только этот «экран», модель та же |\n\nLayout (позиции блоков) хранится в `workspace.json` отдельно от семантики в `.dsl`.\n\n## Состав views\n\n| Ключ | Скоуп | Состав |\n|------|--------|--------|\n| `SystemContext` | `orders` | `include *`, `default` |\n| `Containers` | `orders` | Три контейнера; без `payments` и `customer` |\n| `Components-API` | `orders.api` | Controller, OrderService, PostgreSQL |\n| `Code-API` | `orders.api` | Валидатор, CreateOrderRequest, репозиторий |\n\n## Чего не делать\n\n- Не листать три миниатюры как «уровень 1, 2, 3 на одном холсте».\n- Не показывать статичный `diagrams/`, если поднят local: live показывает навигацию.\n\n## После правок DSL\n\nF5 в браузере. Экспорт:\n\n```bash\ndocker run --rm --user \"$(id -u):$(id -g)\" \\\n  -v \"$PWD:/usr/local/structurizr\" structurizr/structurizr export \\\n  -w /usr/local/structurizr/workspace.dsl -f mermaid -o /usr/local/structurizr/diagrams\n```",
+      "filename" : "live-demo.md",
+      "format" : "Markdown",
+      "order" : 4,
+      "title" : ""
+    }, {
+      "content" : "# Стиль слайдов доклада C4 + Structurizr\n\nЭталон типографики и фонов: **слайд 1** в деке Google Slides `c4-presentation` (макет в репозитории не дублируется отдельным файлом).  \nДетальный сценарий: [talk-slides.md](talk-slides.md).\n\n---\n\n## Формат\n\n| Параметр | Значение |\n|----------|----------|\n| Соотношение сторон | **16:9** |\n| Размер страницы (Google Slides) | **720 × 405 pt** |\n| Язык слайдов | русский (термины C4 — на английском: Context, Containers, …) |\n\n---\n\n## Шрифт\n\nОдин гротеск на всех слайдах:\n\n| Роль | Размер | Начертание | Имя в макете |\n|------|--------|------------|--------------|\n| Заголовок слайда | **30 pt** | Bold | Super big Font |\n| Подзаголовок / пункт списка | **20 pt** | Bold | Big Font |\n| Вторичный текст, подписи уровней | **13 pt** | Regular | middle font |\n| Мелкий текст (источник, редко) | **10 pt** | Regular | small font |\n| Семейство | **Arial** (или ближайший системный гротеск в Google Slides) | | |\n\nНе смешивать несколько семейств на одном слайде.\n\n---\n\n## Цвета текста\n\n| Токен | HEX | Где использовать |\n|-------|-----|------------------|\n| Текст основной | `#1F1F1F` | Заголовки и пункты на **светлом** фоне (`bg-02`) |\n| Акцент синий | `#2666C7` | Подзаголовки, источники, middle на белой подложке |\n| Текст светлый | `#FFFFFF` | Текст на **синем** фоне и на **бетоне** (`bg-04`) |\n| Текст на розовом | `#FFFFFF` | Подписи на `bg-03` (титул, акцентные блоки) |\n\n---\n\n## Фоны (файлы в `presentation/`)\n\nИспользовать **только** эти ассеты, не подбирать цвет заливкой без градиента из макета.\n\n| Файл | Назначение |\n|------|------------|\n| [bg-01-blue-gradient.png](../presentation/bg-01-blue-gradient.png) | Титульные и «hero»-слайды, верхняя зона |\n| [bg-02-white-gradient.png](../presentation/bg-02-white-gradient.png) | **Контентные** слайды (тезисы, C4, таблицы) — на весь кадр |\n| [bg-03-pink-gradient.png](../presentation/bg-03-pink-gradient.png) | Акцентные плашки (по макету) |\n| [bg-04-gray-gradient.png](../presentation/bg-04-gray-gradient.png) | Полоса «бетон» внизу — **только если явно нужна** (титул, отдельные слайды) |\n\nПорядок слоёв: фон → картинки/фото → текст и акценты (фон **Send to back**).\n\n---\n\n## Акценты\n\n- **Розовая вертикальная полоска** слева у списка: прямоугольник ~8 pt шириной, заливка ~`#EB3366` (как на слайде «Проблема»).\n- Не перегружать слайд: один акцентный приём на слайд (полоска **или** розовый блок, не всё сразу).\n\n---\n\n## Типовые макеты\n\n### Контентный слайд (проблема, C4, тезисы)\n\n- Фон: `bg-02` на **720×405 pt**, без нижней бетонной полосы, **если не оговорено иначе**.\n- Отступы: ~36 pt слева, заголовок сверху ~32 pt.\n- Список: Big + middle под каждым пунктом; при 4+ пунктах — розовая полоска слева.\n\n### Титул\n\n- См. [slide-01-title.png](../presentation/slide-01-title.png): синий + фигура/фото + бетон внизу — отдельная линейка, не смешивать с контентными слайдами.\n\n### Слайд «C4 + Simon Brown»\n\n- Белый фон `bg-02`, **без подписей внизу** экрана.\n- Слева: заголовок + 4 уровня (определения — по [c4model.com](https://c4model.com), см. ниже).\n- Справа: **фото** Simon Brown, под ним имя и `c4model.com`.\n\nКраткие определения уровней (источник: [c4model.com/diagrams](https://c4model.com/diagrams)):\n\n| Уровень | Смысл на слайде (middle, 13 pt) |\n|---------|----------------------------------|\n| **C1 · Context** | Одна система: пользователи и внешние системы на периметре, без низкоуровневых технологий |\n| **C2 · Containers** | Внутри системы: приложения и хранилища данных; технологии и связи (*container* ≠ Docker) |\n| **C3 · Components** | Внутри одного контейнера: компоненты и их обязанности |\n| **C4 · Code** | Внутри одного компонента: классы и т.п.; уровень опциональный, чаще из IDE |\n\n### Фото / галерея / источник\n\n- Крупное фото по центру или справа; источник — **middle/small синим**, у фото или под блоком автора, не отдельная полоса внизу всего слайда, если не нужен единый footer дека.\n\n---\n\n## Инструменты (как править слайды)\n\n1. **Google Slides** — основной дек: ID `1oOdnmWSJX4y8ARGkAA5AZYTyxapuJpT6YvPWlZwHzjs`.\n2. **MCP** `google-slides` (`@a1-x-tech/mcp-google-slides`): вёрстка, `create_image` с `image_path` на файлы в `presentation/` и `img/`.\n3. **GenerateImage** (Cursor): правка **иллюстраций** в `presentation/` по [.cursor/rules/presentation-ai-images.mdc](../.cursor/rules/presentation-ai-images.mdc).\n4. **Не использовать Python** (Pillow и скрипты) для рендера слайдов и схем — см. тот же rule.\n\nЛокальный черновик: [c4-talk.pptx](../presentation/c4-talk.pptx) (опционально).\n\n---\n\n## Чего избегать\n\n- Произвольные HEX вне таблицы цветов.\n- Новые размеры шрифта (18 pt, 24 pt …) без обновления этого файла.\n- Смешение титульного (синий+бетон) и контентного (белый) стиля на одном слайде.\n- Нижние «служебные» строки на каждом слайде (домен, caveat) — только там, где нужно по сценарию или устно.\n\n---\n\n## Обновление стиля\n\nПри изменении макета на **слайде 1** в Google Slides обновить этот документ и превью в `presentation/`, если экспортируете эталон.",
+      "filename" : "presentation-style.md",
+      "format" : "Markdown",
+      "order" : 5,
+      "title" : ""
+    }, {
+      "content" : "# Карта учебного demo Structurizr\n\nМинимальная «Система заказов». Запуск: `docker compose up -d` → [localhost:8080](http://localhost:8080).\n\n| Тема доклада | Где в репозитории | Что открыть в UI |\n|--------------|-------------------|------------------|\n| Структура по папкам | [workspace.dsl](../workspace.dsl), `model/`, `views/`, `docs/`, `decisions/` | Summary workspace, дерево в IDE |\n| Порядок `!include` | `workspace.dsl` → archetypes → landscape → containers → context | Устно: context зависит от `orders.web` |\n| Объекты C4 | [model/landscape.dsl](../model/landscape.dsl), [containers.dsl](../model/containers.dsl), [context.dsl](../model/context.dsl) | Любая диаграмма |\n| Уровни C1 / C2 / C3 / C4 | [views/c4-views.dsl](../views/c4-views.dsl) | `#SystemContext`, `#Containers`, `#Components-API`, `#Code-API` |\n| Проваливание | та же модель | Double-click «Система заказов» → «Order API» |\n| include / exclude | комментарии и `exclude` в `c4-views.dsl` | Сравнить C1 (есть payments) и C2 (нет) |\n| Теги | архетипы → теги `External`, `Database` | Серый шлюз, цилиндр БД |\n| Архетипы | [model/archetypes.dsl](../model/archetypes.dsl) | `payments`, `db`, связь `--https->` |\n| Стили | [views/styles.dsl](../views/styles.dsl) | Формы Person, Cylinder, цвет External |\n| Документация | [docs/](../index.md), подпапка `integration/` | **Documentation** |\n| Решения (ADR) | [decisions/](../decisions/) | **Decisions**, граф решений |\n| Одна правка модели | [model/context.dsl](../model/context.dsl) | F5 — все три view обновятся |\n| Правка решения | `decisions/0002-....md` | Decisions; диаграммы без изменений |\n| Explore | модель в целом | Кнопка graph на toolbar диаграммы |",
+      "filename" : "structurizr-teaching-map.md",
+      "format" : "Markdown",
+      "order" : 6,
+      "title" : ""
+    }, {
+      "content" : "# Учебное demo: тезисы, файлы, UI\n\nМинимальная «Система заказов». Запуск: `docker compose up -d` → [диаграммы](http://localhost:8080/workspace/1/diagrams#SystemContext).\n\n| Тезис | Файлы | UI / действие | Суть |\n|-------|--------|---------------|------|\n| **Папки** | [workspace.dsl](../workspace.dsl), `model/`, `views/`, `docs/`, `decisions/` | Summary + дерево в IDE | Одна модель в git, артефакты по смыслу; `workspace.json` — layout, не правим руками |\n| **Порядок `!include`** | `workspace.dsl`: archetypes → landscape → containers → context | Устно | Не `!include model` на каталог: `context.dsl` зависит от `orders.web` |\n| **Объекты C4** | [landscape.dsl](../model/landscape.dsl) (systems), [containers.dsl](../model/containers.dsl) (containers, components), [context.dsl](../model/context.dsl) (person, связи) | Любая диаграмма | Один граф в `model/`; `!element orders` дополняет систему из landscape |\n| **Уровни C1–C4** | [c4-views.dsl](../views/c4-views.dsl): два `component` view на `orders.api` | `#Code-API` | C4: CreateOrderRequest, OrderValidator, OrderRepository в [containers.dsl](../model/containers.dsl) |\n| **Include / exclude** | `c4-views.dsl` | Сравнить C1 (есть payments, клиент) и C2 (нет) | Модель общая; view фильтрует экран. В `exclude` связь: `\"orders.api -> payments\"` (не `--https->`) |\n| **Теги** | Теги в [archetypes.dsl](../model/archetypes.dsl), стили в [styles.dsl](../views/styles.dsl) | Серый External, цилиндр Database, person | Тег = класс элемента; оформление в `views/` |\n| **Архетипы** | [archetypes.dsl](../model/archetypes.dsl) | `payments`, `db`, `--https->` в context | DRY: внешние системы, БД, HTTPS-связи |\n| **Стили** | [styles.dsl](../views/styles.dsl) | Формы и цвета на всех view | Не меняют модель; `autoLayout lr` — стабильная раскладка (карандаш ограничен) |\n| **Документация** | `!docs docs` → [docs/index.md](index.md), [integration/payment.md](integration/payment.md) | **Documentation** | Markdown в подпапках подтягивается |\n| **ADR** | `!adrs decisions` → [decisions/](../decisions/) | **Decisions**, граф решений | Формат adr-tools; текст отдельно от диаграмм |\n| **Одна правка** | Модель: [context.dsl](../model/context.dsl). Экран: `c4-views.dsl`. Решение: `0002-....md` | F5 | Семантика в model; фильтр в views; геометрия в `workspace.json` |\n| **Explore** | Вся модель | Graph на toolbar диаграммы | Альтернативный вид того же графа |\n\n## Быстрые демо-правки\n\n1. Подпись `Инициирует оплату` в `context.dsl` → F5 на C1 (views не трогаем).\n2. Текст в `decisions/0002-payment-via-external-gateway.md` → только Decisions.\n3. Убрать `exclude payments` в `Containers` → шлюз появится на C2, model без изменений.\n\nСценарий на сцене: [live-demo.md](live-demo.md). Таблица «тема → UI»: [structurizr-teaching-map.md](structurizr-teaching-map.md). Слайд «Интересное по DSL»: [dsl-interesting.md](dsl-interesting.md).",
+      "filename" : "structurizr-teaching-notes.md",
+      "format" : "Markdown",
+      "order" : 7,
+      "title" : ""
+    }, {
+      "content" : "# Доклад C4 + Structurizr — детализация по пунктам плана\n\nСквозной домен: **«Система заказов»** (интернет-магазин).\n\n---\n\n## 1. Проблема (~10 мин)\n\n**Мост к следующему блоку:** ту же «Систему заказов» разложим по уровням C4 и Structurizr.\n\n| Поинт |\n|--------|\n| Зал: когда схема в документации последний раз совпадала с продом? |\n| Одна схема пытается показать всё — читать слишком сложно |\n| Пример: плохая схема «Система заказов» (один лист, смешаны уровни) |\n| Схемы в wiki трудно поддерживать, быстро устаревают |\n| Цена для команды: онбординг, интеграции и риски обсуждают вслепую |\n| Не всем нужно знать всё — в документации нет подходящих уровней глубины |\n\n---\n\n## 2. Антипаттерны и мост к C4 (~5–12 мин)\n\n**Мост к следующему блоку:** четыре вопроса → C4; та же «Система заказов» по уровням.\n\n### Своя схема\n\n| Поинт |\n|--------|\n| Разбор плохой «Системы заказов» — `img/image.png` |\n| На схеме вслух отметить 2–3 пункта из чеклиста §3.6 |\n\n### UML и «просто рисовать»\n\n| Поинт |\n|--------|\n| UML на практике плохо читается без пояснений; часто рисуют informal boxes & lines |\n| Боксы и стрелки сложно контролировать, на росте системы не масштабируется |\n| Нужна понятность и технарям, и нетехнарям — разная глубина, не один лист |\n\n### Четыре вопроса (Simon Brown, §3.4)\n\n| Поинт |\n|--------|\n| What types of diagram should we draw? |\n| What notation should we use? |\n| What level of detail should we present? |\n| Who is the audience for these diagrams? |\n\n### Автор\n\n| Поинт |\n|--------|\n| Simon Brown — автор C4, [c4model.com](https://c4model.com) |\n| Книги: *Visualising Software Architecture*, *Software Architecture for Developers* |\n\n### Галерея с книги (Financial Risk System)\n\n**Источник на слайде:** Simon Brown, *Visualising Software Architecture* (Leanpub), гл. 3.5; фото с воркшопов. Альтернатива: GOTO 2014 slides.\n\nНа экране 4–6 примеров (остальные — запас):\n\n| Название | Суть |\n|----------|------|\n| The shopping list | Список технологий, не архитектура |\n| Boxes and no lines | Блоки без связей и ответственности |\n| The functional view | Функции вместо структуры |\n| The airline route map | Хороший «позвоночник», хаос по краям |\n| Generically true | transport, business logic — без домена |\n| Choose your own adventure | Всё на одной схеме, ветвления |\n\n### Общий чеклист (§3.6 Common problems)\n\n| Поинт |\n|--------|\n| Нотация (цвет, формы, линии) не объяснена или непоследовательна |\n| Назначение элементов неясно |\n| Связи отсутствуют или неоднозначны |\n| Общие слова вроде «business logic» |\n| Не указаны технологии (где важно) |\n| Смешаны уровни абстракции |\n| Слишком много или слишком мало деталей |\n| Нет контекста и понятной точки входа |\n\n---\n\n## 3. C4 essentials (~15 мин)\n\n**Мост к следующему блоку:** инструменты (draw.io vs model-first) → Structurizr. Та же «Система заказов»: C1 → C2 → C3 (Code не рисуем).\n\n### Идея C4\n\n| Поинт |\n|--------|\n| C = Context, Containers, Components, Code |\n| Четыре абстракции и четыре вида статической структуры |\n| Диаграммы как карты: zoom внутрь своей системы |\n| Ответ на четыре вопроса: тип, нотация, деталь, аудитория |\n| Notation- и tooling-independent |\n\n### Caveat\n\n| Поинт |\n|--------|\n| «4» в названии ≠ обязаны все 4 уровня вручную |\n| Обычно хватает C1 + C2; C3 выборочно; Code не руками |\n| Не всем нужно всё — уровень = аудитория |\n\n### C1 — System Context\n\n| Поинт |\n|--------|\n| Аудитория: бизнес, PO, новички |\n| Вопрос: что за система, кто пользуется, внешние интеграции |\n| Элементы: person, наша software system, внешние systems |\n| Без БД и внутренних сервисов |\n| Заказы: Клиент, Поддержка; Оплата, Склад, Доставка, Уведомления |\n\n### C2 — Containers\n\n| Поинт |\n|--------|\n| Аудитория: разработчики, tech lead, DevOps |\n| Вопрос: из чего состоит, технологии, как общаются |\n| Container ≠ Docker: приложение или data store при runtime |\n| Пунктир — граница нашей системы |\n| Укладка: люди сверху, БД снизу, внешние по периметру |\n| Заказы: Web, API (Spring Boot), PostgreSQL, Redis, Kafka; JSON/HTTPS на связях |\n| Если одна диаграмма — чаще всего C2 |\n\n### C3 — Components\n\n| Поинт |\n|--------|\n| Аудитория: команда контейнера |\n| Zoom в один контейнер (API), не в каждый |\n| Заказы: REST, OrderService, Repository, Cache, Messaging, IntegrationGateway |\n\n### C4 — Code\n\n| Поинт |\n|--------|\n| Классы/пакеты — IDE, UML при необходимости |\n| В докладе не углубляемся |\n\n### Доп. виды\n\n| Поинт |\n|--------|\n| Landscape, Dynamic, Deployment — есть, позже |\n| На container view не подменять deployment (Docker/K8s как «контейнеры» C4) |\n\n### Практика (статья / воркшопы)\n\n| Поинт |\n|--------|\n| Диаграмма ~A4 / на экран |\n| Много интеграций — одна стрелка, детали отдельно |\n| Навигация: system → containers (Structurizr Lite) |\n\n---\n\n## 4. Инструменты (~8 мин)\n\n**Мост:** не «что лучше», а роль; в конце — draw.io и Structurizr → демо.\n\n| Инструмент | Отличие в одну строку |\n|------------|------------------------|\n| **Miro / FigJam** | Воркшоп на доске; нет единой модели, картинка живёт отдельно |\n| **Mermaid C4** | Текст в Markdown, рендер в GitHub; один файл = одна диаграмма |\n| **C4-PlantUML** | Богаче C4-синтаксис; нужен рендерер в CI, те же дубли по уровням |\n| **IcePanel** | Визуальная модель + C4 в браузере; SaaS, удобно нетехнарям |\n| **draw.io** | Рисование; C4-формы без семантики, уровни сами не сходятся |\n| **Structurizr DSL** | Модель в git; много views из одного описания, заточен под C4 |\n\n| Поинт |\n|--------|\n| Diagram-as-code (Mermaid/PlantUML) ≠ model-as-code (Structurizr) |\n| Воркошоп → зафиксировать в модели; wiki-картинка без модели устаревает |\n\n---\n\n## 5. Демо Structurizr (~25 мин)\n\n**Мост к финалу:** на живом примере «Система заказов».\n\n**Акцент для зала:** не показываем подряд C1, C2 и C3 как «на том же листе добавили ещё блоков». Показываем **проваливание внутрь**: на контексте видна система как один блок → двойной клик → внутри контейнеры → двойной клик по API → внутри компоненты. Три view в DSL — три окна в одну модель, а не три независимые схемы.\n\n| Поинт |\n|--------|\n| Lite: начать с **System Context**, не с ленты миниатюр |\n| Двойной клик: система → container view; **Order API** → component view |\n| Назад: навигация Lite / смена view — «карта», не новый уровень детализации на старом холсте |\n| Устно связать со слайдами C1–C3: zoom внутрь, не «choose your adventure» |\n| Коротко в IDE: `workspace` → `model` → `views` (три view с `include *`) |\n| По желанию: `!identifiers hierarchical`, implied relationships (контейнер на C1 → система) |\n| Опционально: tags/styles или view на внешние интеграции |\n\n---\n\n## 6. Structurizr: плюсы и когда полезен (финал, ~5–10 мин)\n\n| Поинт |\n|--------|\n| Одна модель — согласованные C1/C2/C3, правка в одном месте |\n| Текст в репозитории: diff, review в MR |\n| Разделение модели и представления (export при необходимости) |\n| Навигация по уровням как «карта» для онбординга |\n| **Когда:** продукт/стрим в git, Java-команда, нужны стабильные архитектурные views |\n| **Когда не обязателен:** разовый скетч, чисто воркшоп, одна картинка в слайде |\n| Старт: C1 + C2 в `.dsl`, Structurizr Lite локально |\n| Честно: цена — время на актуализацию; владелец модели в команде |\n\n**Закрытие:** C4 даёт уровни; Structurizr держит модель рядом с кодом. Q&A.",
+      "filename" : "talk-detailed.md",
+      "format" : "Markdown",
+      "order" : 8,
+      "title" : ""
+    }, {
+      "content" : "# Доклад C4 + Structurizr — слайды\n\nДомен: **«Система заказов»**. Ориентир ~60 мин.  \nДетализация по смыслу: [talk-detailed.md](talk-detailed.md).  \nОписание примера: [example-order-system.md](example-order-system.md).\n\nЛегенда: **Слайд** — что на экране; **Live** — экран IDE/Lite, не PowerPoint.\n\n---\n\n## Блок 1. Проблема (~10 мин)\n\n### Слайд 1 — Титул\n\n- Название доклада\n- Имя, роль\n- Для кого: Java Middle–Tech Lead\n\n### Слайд 2 — Симптомы (тезисы)\n\n- Одна схема на всё — нечитаемо\n- Wiki: трудно поддерживать, устаревает\n- Онбординг и интеграции «вслепую»\n- Не всем нужна одна глубина\n- *Устно:* вопрос залу про совпадение схемы с продом\n\n### Слайд 3 — Плохая схема (картинка)\n\n- Полноэкранно: `img/image.png` — «Система заказов»\n- Подпись: наш пример\n\n---\n\n## Блок 2. Антипаттерны и мост (~5–12 мин)\n\n### Слайд 4 — UML и боксы\n\n- UML без пояснений плохо читается\n- Boxes & lines не масштабируются\n- Технарям и нетехнарям нужна разная глубина\n\n### Слайд 5 — Четыре вопроса\n\n- What types of diagram should we draw?\n- What notation should we use?\n- What level of detail should we present?\n- Who is the audience for these diagrams?\n\n### Слайд 6 — Simon Brown / C4\n\n- Автор C4, c4model.com\n- *Visualising Software Architecture*, *Software Architecture for Developers*\n\n### Слайды 7–12 — Галерея (по одному антипаттерну на слайд)\n\nПод каждым: **фото + название + одна строка сути + источник**  \nSimon Brown, Leanpub, гл. 3.5 (Financial Risk System).\n\n| № | Название на слайде |\n|---|-------------------|\n| 7 | The shopping list |\n| 8 | Boxes and no lines |\n| 9 | The functional view |\n| 10 | The airline route map |\n| 11 | Generically true |\n| 12 | Choose your own adventure |\n\n*Запас (не обязательно): logical view, HOCO, missing technology.*\n\n### Слайд 13 — Common problems (§3.6)\n\n- Список из 8 пунктов (как в talk-detailed)\n- Устно: 2–3 пункта на `img/image.png`\n\n### Слайд 14 — Мост к C4\n\n- Ответ на четыре вопроса → модель C4\n- Ту же «Систему заказов» разложим по уровням и Structurizr\n\n---\n\n## Блок 3. C4 essentials (~15 мин)\n\n### Слайд 15 — Четыре C\n\n- Context, Containers, Components, Code\n- Карта: zoom внутрь системы\n\n### Слайд 16 — Caveat\n\n- Не обязаны все 4 уровня\n- Обычно C1 + C2; C3 выборочно\n- Уровень = аудитория\n\n### Слайд 17 — Типовые блоки на схемах (нотация)\n\nЧто **часто рисуют** на каждом уровне (форма + смысл). Можно колонки или три мини-легенды.\n\n**C1 — Context**\n\n| Блок | Как обычно |\n|------|------------|\n| Пользователь | Фигура человека / person |\n| Документируемая система | Прямоугольник, «наша» система в центре |\n| Внешняя система | Прямоугольник (часто серый) |\n| Связь | Стрелка: от вызывающего к вызываемому, подпись сценария |\n\n**C2 — Containers**\n\n| Блок | Как обычно |\n|------|------------|\n| Всё из C1 | При необходимости на периметре |\n| Граница системы | Пунктир вокруг контейнеров |\n| Контейнер | Прямоугольник (приложение, API, worker) |\n| Хранилище | Цилиндр (БД) |\n| Очередь / брокер | Цилиндр «на боку» |\n| Связь | Стрелка + протокол (HTTPS, JSON, …) |\n\n**C3 — Components**\n\n| Блок | Как обычно |\n|------|------------|\n| Граница контейнера | Пунктир вокруг компонентов |\n| Компонент | Прямоугольник (модуль внутри контейнера) |\n| БД / брокер | Как на C2, если видны с этого zoom |\n| Внешние / пользователь | По периметру при связи с компонентами |\n| Связь | Стрелка между компонентами |\n\n*Источник идей для подписей: c4model.com, статья Фролова/Мясникова (Хабр).*\n\n### Слайд 18 — Концепции каждого уровня\n\n| Уровень | Зачем | Главный вопрос | Аудитория |\n|---------|-------|----------------|-----------|\n| **C1 Context** | Картина для «снаружи» | Что за система, кто пользуется, с кем снаружи связана | Бизнес, PO, новичок |\n| **C2 Containers** | Рабочая архитектура | Из чего состоит, какие технологии, как общаются | Dev, lead, DevOps |\n| **C3 Components** | Внутри одного сервиса | Из чего состоит контейнер, кто с кем в коде логически | Команда контейнера |\n| **C4 Code** | Деталь | Классы, пакеты | IDE; в докладе не рисуем |\n\nДополнительно на слайде (коротко):\n\n- **C2:** container ≠ Docker; деплой — отдельные views\n- **C3:** не для каждого контейнера\n- Пример домена на демо: «Система заказов» (C1/C2/C3 — в Lite)\n\n### Слайд 19 — Доп. виды + практика\n\n- Landscape, Dynamic, Deployment — позже\n- Диаграмма ~A4; много интеграций — одна стрелка, детали отдельно\n- Клик system → containers (покажем в Lite)\n\n### Слайд 20 — Мост к инструментам\n\n- Как зафиксировать модель, а не только картинку?\n\n---\n\n## Блок 4. Инструменты (~8 мин)\n\n### Слайд 21 — Таблица (6 строк)\n\n- Miro / FigJam\n- Mermaid C4\n- C4-PlantUML\n- IcePanel\n- **draw.io** — рисование, нет модели\n- **Structurizr DSL** — модель в git, views\n\n### Слайд 22 — Вывод\n\n- diagram-as-code ≠ model-as-code\n- Воркшоп → модель; wiki без модели устаревает\n- Дальше: live Structurizr\n\n---\n\n## Блок 5. Structurizr intro + демо\n\n*В деке `c4-presentation` (актуальная нумерация): **18** — знакомство; **19** — варианты развёртывания; **20** — workspace; **21** — как посмотреть; финальные слайды в деке не добавляем.*\n\n### Слайд 19 (дек) — Варианты развёртывания\n\n- Заголовок: Structurizr · варианты развёртывания workspace\n- **Lite** — Docker-образ для локальной разработки\n- **On-premises** — для совместной работы в команде\n- **Cloud** — облачный сервис (бесплатный и платный тарифы)\n- *Устно (~1 мин):* в демо — Lite; on-premises и Cloud — когда модель не должна жить только на ноутбуке\n\n### Слайд 20 — Из чего состоит workspace\n\n- Слева: укороченный фрагмент `workspace.dsl` (`workspace`, `model`, `views`, блок `styles`, три view с `include *`)\n- Справа: таблица ключевых слов (`workspace`, `model`, `views`, `styles`, `include *`, `!identifiers hierarchical`)\n- Источник: docs.structurizr.com/dsl/tutorial\n- *Устно (~1,5 мин):* scope view; model ≠ раскладка; детали — в live\n\n### Слайд 21 — Как посмотреть модель\n\n- `docker compose up` → [http://localhost:8080](http://localhost:8080)\n- **Не** три миниатюры подряд как «всё больше деталей на одном листе»\n- **Провалиться внутрь:** System Context → двойной клик «Система заказов» → контейнеры → двойной клик «Order API» → компоненты; назад по навигации\n- Playground, экспорт в `diagrams/`, [example-order-system.md](example-order-system.md)\n- *Устно:* это та же метафора «карты», что на слайдах C1–C3; переход к live\n\n### Live (без слайда)\n\n- Structurizr Lite + по желанию IDE (`workspace.dsl`, домен «Система заказов»)\n\n### Live — главная линия (навигация)\n\n1. Открыть только **System Context**\n2. Устно: уровни C4 — **разные экраны внутри одной модели**, не наращивание деталей на плохой «общей» схеме\n3. **Двойной клик** по «Система заказов» → container view\n4. **Двойной клик** по «Order API» → component view (C3 только для API)\n5. Вернуться на контекст (назад / выбор view)\n6. *Коротко в IDE:* в `workspace.dsl` три view — три «окна» в ту же модель, не три несвязанные картинки\n\n### Слайд — Интересное по DSL (накопительный)\n\n- Заголовок: **Интересное по DSL**\n- Тезисы и фрагменты кода дополняем по ходу live; полный текст: [dsl-interesting.md](dsl-interesting.md)\n- Уже на слайде / в шпаргалке:\n  - **`!element`** — дополнить `orders`, не объявлять систему заново; ID `orders.web`, порядок include\n  - **`container`** — `\"Имя\" \"Описание\" \"Технология\"` (третья строка — technology на C2)\n  - **БД-цилиндр** — не магия PostgreSQL: `datastore` → тег `Database` → `styles.dsl`; аналогия `External`\n- *Устно:* после каждого блока разбора DSL — один-два пункта сюда, без перегруза слайда\n\n### Live — по желанию (углубление в DSL)\n\n- `model`, people, `!identifiers hierarchical`, implied relationships\n- Tags / styles или второй view\n- Новые тезисы → [dsl-interesting.md](dsl-interesting.md)\n\n*Запас: экспорт `diagrams/structurizr-*.mmd`, если Lite недоступен.*\n\n---\n\n## Блок 6. Финал (~5–10 мин)\n\n### Слайд 24 — Чем Structurizr хорош\n\n- Одна модель → согласованные уровни\n- Git, diff, MR\n- Модель vs представление\n\n### Слайд 25 — Когда полезен / когда нет\n\n- Полезен: продукт в git, стабильные views, онбординг\n- Не обязателен: разовый скетч, только воркшоп\n- Цена: актуализация, владелец в команде\n\n### Слайд 26 — Старт с понедельника\n\n- C1 + C2 в `.dsl`\n- Structurizr Lite локально\n- c4model.com, docs.structurizr.com\n\n### Слайд 27 — Итог + Q&A\n\n- C4 — уровни и аудитория\n- Structurizr — модель рядом с кодом\n- Вопросы\n\n---\n\n## Сводка\n\n| | Количество |\n|---|------------|\n| Слайды PowerPoint/аналог | **27** (галерею 7–12 можно сократить до 4) |\n| Live demo | слайд 23 + IDE/Lite |\n| Картинки из книги | 4–6 с подписью источника |\n| Своя плохая схема | слайд 3 (+ слайд 13 устно) |\n| Нотация C4 | слайд 17 |\n| Концепции уровней | слайд 18 |",
+      "filename" : "talk-slides.md",
+      "format" : "Markdown",
+      "order" : 9,
+      "title" : ""
+    } ]
+  },
   "id" : 1,
-  "lastModifiedDate" : "2026-12-27T10:35:14Z",
+  "lastModifiedDate" : "2026-12-27T20:11:08Z",
   "model" : {
     "people" : [ {
-      "description" : "Оформляет и отслеживает заказы",
-      "id" : "41",
+      "description" : "Оформляет заказы",
+      "id" : "18",
       "name" : "Клиент",
       "properties" : {
         "structurizr.dsl.identifier" : "customer"
       },
       "relationships" : [ {
-        "description" : "Оформляет и просматривает заказы",
-        "destinationId" : "6",
-        "id" : "43",
-        "sourceId" : "41",
+        "description" : "Оформляет заказ",
+        "destinationId" : "3",
+        "id" : "19",
+        "sourceId" : "18",
         "tags" : "Relationship",
         "technology" : "HTTPS"
       }, {
-        "description" : "Оформляет и просматривает заказы",
+        "description" : "Оформляет заказ",
         "destinationId" : "1",
-        "id" : "44",
-        "linkedRelationshipId" : "43",
-        "sourceId" : "41",
-        "technology" : "HTTPS"
-      } ],
-      "tags" : "Element,Person"
-    }, {
-      "description" : "Сопровождает заказы",
-      "id" : "42",
-      "name" : "Оператор поддержки",
-      "properties" : {
-        "structurizr.dsl.identifier" : "support"
-      },
-      "relationships" : [ {
-        "description" : "Сопровождает заказы",
-        "destinationId" : "6",
-        "id" : "45",
-        "sourceId" : "42",
-        "tags" : "Relationship",
-        "technology" : "HTTPS"
-      }, {
-        "description" : "Сопровождает заказы",
-        "destinationId" : "1",
-        "id" : "46",
-        "linkedRelationshipId" : "45",
-        "sourceId" : "42",
+        "id" : "20",
+        "linkedRelationshipId" : "19",
+        "sourceId" : "18",
         "technology" : "HTTPS"
       } ],
       "tags" : "Element,Person"
     } ],
     "softwareSystems" : [ {
       "containers" : [ {
-        "description" : "UI для клиента и поддержки",
+        "description" : "UI для клиента",
         "documentation" : { },
-        "id" : "6",
+        "id" : "3",
         "name" : "Веб-приложение",
         "properties" : {
           "structurizr.dsl.identifier" : "orders.web"
         },
         "relationships" : [ {
           "description" : "Вызывает API",
-          "destinationId" : "7",
-          "id" : "17",
-          "sourceId" : "6",
+          "destinationId" : "4",
+          "id" : "11",
+          "sourceId" : "3",
           "tags" : "Relationship",
           "technology" : "JSON/HTTPS"
         } ],
@@ -75,200 +123,110 @@
         "components" : [ {
           "description" : "REST API",
           "documentation" : { },
-          "id" : "8",
+          "id" : "5",
           "name" : "OrderController",
           "properties" : {
             "structurizr.dsl.identifier" : "orders.api.controller"
           },
           "relationships" : [ {
-            "description" : "Использует",
-            "destinationId" : "9",
-            "id" : "29",
-            "sourceId" : "8",
-            "tags" : "Relationship"
+            "description" : "Валидирует",
+            "destinationId" : "6",
+            "id" : "12",
+            "sourceId" : "5",
+            "tags" : "Relationship",
+            "technology" : "CreateOrderRequest"
+          }, {
+            "description" : "Создаёт заказ",
+            "destinationId" : "8",
+            "id" : "14",
+            "sourceId" : "5",
+            "tags" : "Relationship",
+            "technology" : "CreateOrderRequest"
           } ],
           "tags" : "Element,Component",
           "technology" : "Spring MVC"
         }, {
+          "description" : "Валидация запроса",
+          "documentation" : { },
+          "id" : "6",
+          "name" : "OrderValidator",
+          "properties" : {
+            "structurizr.dsl.identifier" : "orders.api.orderValidator"
+          },
+          "relationships" : [ {
+            "description" : "Проверяет",
+            "destinationId" : "7",
+            "id" : "13",
+            "sourceId" : "6",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Java"
+        }, {
+          "description" : "Тело POST /orders",
+          "documentation" : { },
+          "id" : "7",
+          "name" : "CreateOrderRequest",
+          "properties" : {
+            "structurizr.dsl.identifier" : "orders.api.createOrderRequest"
+          },
+          "tags" : "Element,Component",
+          "technology" : "DTO"
+        }, {
           "description" : "Сценарии заказа",
           "documentation" : { },
-          "id" : "9",
-          "name" : "OrderApplicationService",
+          "id" : "8",
+          "name" : "OrderService",
           "properties" : {
-            "structurizr.dsl.identifier" : "orders.api.appService"
+            "structurizr.dsl.identifier" : "orders.api.orderService"
           },
           "relationships" : [ {
-            "description" : "Использует",
-            "destinationId" : "10",
-            "id" : "30",
-            "sourceId" : "9",
-            "tags" : "Relationship"
-          }, {
-            "description" : "Использует",
-            "destinationId" : "11",
-            "id" : "31",
-            "sourceId" : "9",
-            "tags" : "Relationship"
-          }, {
-            "description" : "Использует",
-            "destinationId" : "12",
-            "id" : "32",
-            "sourceId" : "9",
-            "tags" : "Relationship"
-          }, {
-            "description" : "Использует",
-            "destinationId" : "13",
-            "id" : "33",
-            "sourceId" : "9",
+            "description" : "Сохраняет",
+            "destinationId" : "9",
+            "id" : "15",
+            "sourceId" : "8",
             "tags" : "Relationship"
           } ],
           "tags" : "Element,Component",
           "technology" : "Java"
         }, {
-          "description" : "Доступ к PostgreSQL",
+          "description" : "Доступ к заказам",
           "documentation" : { },
-          "id" : "10",
+          "id" : "9",
           "name" : "OrderRepository",
           "properties" : {
-            "structurizr.dsl.identifier" : "orders.api.repository"
+            "structurizr.dsl.identifier" : "orders.api.orderRepository"
           },
           "relationships" : [ {
-            "description" : "SQL",
-            "destinationId" : "14",
-            "id" : "34",
-            "sourceId" : "10",
-            "tags" : "Relationship"
+            "description" : "Читает и пишет",
+            "destinationId" : "10",
+            "id" : "16",
+            "sourceId" : "9",
+            "tags" : "Relationship",
+            "technology" : "SQL/TCP"
           } ],
           "tags" : "Element,Component",
-          "technology" : "Spring Data JDBC"
-        }, {
-          "description" : "Кэш статусов и идемпотентность",
-          "documentation" : { },
-          "id" : "11",
-          "name" : "OrderCacheAccess",
-          "properties" : {
-            "structurizr.dsl.identifier" : "orders.api.cacheAccess"
-          },
-          "relationships" : [ {
-            "description" : "Redis protocol",
-            "destinationId" : "15",
-            "id" : "35",
-            "sourceId" : "11",
-            "tags" : "Relationship"
-          } ],
-          "tags" : "Element,Component",
-          "technology" : "Spring Data Redis"
-        }, {
-          "description" : "Публикация событий заказа",
-          "documentation" : { },
-          "id" : "12",
-          "name" : "OrderEventPublisher",
-          "properties" : {
-            "structurizr.dsl.identifier" : "orders.api.eventPublisher"
-          },
-          "relationships" : [ {
-            "description" : "Kafka protocol",
-            "destinationId" : "16",
-            "id" : "36",
-            "sourceId" : "12",
-            "tags" : "Relationship"
-          } ],
-          "tags" : "Element,Component",
-          "technology" : "Spring Kafka"
-        }, {
-          "description" : "Исходящие интеграции",
-          "documentation" : { },
-          "id" : "13",
-          "name" : "IntegrationGateway",
-          "properties" : {
-            "structurizr.dsl.identifier" : "orders.api.integration"
-          },
-          "relationships" : [ {
-            "description" : "Оплата",
-            "destinationId" : "2",
-            "id" : "37",
-            "sourceId" : "13",
-            "tags" : "Relationship",
-            "technology" : "HTTPS"
-          }, {
-            "description" : "Склад",
-            "destinationId" : "3",
-            "id" : "38",
-            "sourceId" : "13",
-            "tags" : "Relationship",
-            "technology" : "HTTPS"
-          }, {
-            "description" : "Доставка",
-            "destinationId" : "4",
-            "id" : "39",
-            "sourceId" : "13",
-            "tags" : "Relationship",
-            "technology" : "HTTPS"
-          }, {
-            "description" : "Уведомления",
-            "destinationId" : "5",
-            "id" : "40",
-            "sourceId" : "13",
-            "tags" : "Relationship",
-            "technology" : "HTTPS"
-          } ],
-          "tags" : "Element,Component",
-          "technology" : "Java"
+          "technology" : "Spring Data JPA"
         } ],
         "description" : "Сценарии заказа",
         "documentation" : { },
-        "id" : "7",
+        "id" : "4",
         "name" : "Order API",
         "properties" : {
           "structurizr.dsl.identifier" : "orders.api"
         },
         "relationships" : [ {
           "description" : "Читает и пишет",
-          "destinationId" : "14",
-          "id" : "18",
-          "sourceId" : "7",
-          "tags" : "Relationship",
+          "destinationId" : "10",
+          "id" : "17",
+          "linkedRelationshipId" : "16",
+          "sourceId" : "4",
           "technology" : "SQL/TCP"
-        }, {
-          "description" : "Читает и пишет кэш",
-          "destinationId" : "15",
-          "id" : "19",
-          "sourceId" : "7",
-          "tags" : "Relationship",
-          "technology" : "Redis protocol"
-        }, {
-          "description" : "Публикует события",
-          "destinationId" : "16",
-          "id" : "20",
-          "sourceId" : "7",
-          "tags" : "Relationship",
-          "technology" : "Kafka protocol"
         }, {
           "description" : "Инициирует оплату",
           "destinationId" : "2",
           "id" : "21",
-          "sourceId" : "7",
-          "tags" : "Relationship",
-          "technology" : "HTTPS"
-        }, {
-          "description" : "Резервирует товар",
-          "destinationId" : "3",
-          "id" : "23",
-          "sourceId" : "7",
-          "tags" : "Relationship",
-          "technology" : "HTTPS"
-        }, {
-          "description" : "Создаёт доставку",
-          "destinationId" : "4",
-          "id" : "25",
-          "sourceId" : "7",
-          "tags" : "Relationship",
-          "technology" : "HTTPS"
-        }, {
-          "description" : "Запрашивает уведомления",
-          "destinationId" : "5",
-          "id" : "27",
-          "sourceId" : "7",
+          "sourceId" : "4",
           "tags" : "Relationship",
           "technology" : "HTTPS"
         } ],
@@ -277,35 +235,14 @@
       }, {
         "description" : "Заказы и статусы",
         "documentation" : { },
-        "id" : "14",
+        "id" : "10",
         "name" : "PostgreSQL",
         "properties" : {
           "structurizr.dsl.identifier" : "orders.db"
         },
-        "tags" : "Element,Container,Database",
-        "technology" : "PostgreSQL"
-      }, {
-        "description" : "Кэш статуса заказа",
-        "documentation" : { },
-        "id" : "15",
-        "name" : "Redis",
-        "properties" : {
-          "structurizr.dsl.identifier" : "orders.cache"
-        },
-        "tags" : "Element,Container,Database",
-        "technology" : "Redis"
-      }, {
-        "description" : "События заказа",
-        "documentation" : { },
-        "id" : "16",
-        "name" : "Kafka",
-        "properties" : {
-          "structurizr.dsl.identifier" : "orders.broker"
-        },
-        "tags" : "Element,Container,Message Broker",
-        "technology" : "Apache Kafka"
+        "tags" : "Element,Container,Database"
       } ],
-      "description" : "Оформление и сопровождение заказов интернет-магазина",
+      "description" : "Оформление заказов интернет-магазина",
       "documentation" : { },
       "id" : "1",
       "name" : "Система заказов",
@@ -319,27 +256,6 @@
         "linkedRelationshipId" : "21",
         "sourceId" : "1",
         "technology" : "HTTPS"
-      }, {
-        "description" : "Резервирует товар",
-        "destinationId" : "3",
-        "id" : "24",
-        "linkedRelationshipId" : "23",
-        "sourceId" : "1",
-        "technology" : "HTTPS"
-      }, {
-        "description" : "Создаёт доставку",
-        "destinationId" : "4",
-        "id" : "26",
-        "linkedRelationshipId" : "25",
-        "sourceId" : "1",
-        "technology" : "HTTPS"
-      }, {
-        "description" : "Запрашивает уведомления",
-        "destinationId" : "5",
-        "id" : "28",
-        "linkedRelationshipId" : "27",
-        "sourceId" : "1",
-        "technology" : "HTTPS"
       } ],
       "tags" : "Element,Software System"
     }, {
@@ -351,38 +267,11 @@
         "structurizr.dsl.identifier" : "payments"
       },
       "tags" : "Element,Software System,External"
-    }, {
-      "description" : "Резерв и остатки",
-      "documentation" : { },
-      "id" : "3",
-      "name" : "Склад (WMS)",
-      "properties" : {
-        "structurizr.dsl.identifier" : "wms"
-      },
-      "tags" : "Element,Software System,External"
-    }, {
-      "description" : "Создание отгрузки",
-      "documentation" : { },
-      "id" : "4",
-      "name" : "Служба доставки",
-      "properties" : {
-        "structurizr.dsl.identifier" : "delivery"
-      },
-      "tags" : "Element,Software System,External"
-    }, {
-      "description" : "SMS, email, push",
-      "documentation" : { },
-      "id" : "5",
-      "name" : "Сервис уведомлений",
-      "properties" : {
-        "structurizr.dsl.identifier" : "notifications"
-      },
-      "tags" : "Element,Software System,External"
     } ]
   },
   "name" : "Система заказов",
   "properties" : {
-    "structurizr.inspection.error" : "11",
+    "structurizr.inspection.error" : "6",
     "structurizr.inspection.info" : "0",
     "structurizr.inspection.ignore" : "0",
     "structurizr.inspection.warning" : "0"
@@ -396,9 +285,51 @@
         "rankSeparation" : 100,
         "vertices" : true
       },
-      "containerId" : "7",
-      "description" : "Компоненты Order API",
+      "containerId" : "4",
+      "description" : "C3: логические компоненты Order API",
       "elements" : [ {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "Components-API",
+      "name" : "Component View: Система заказов - Order API",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "14"
+      } ]
+    }, {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "containerId" : "4",
+      "description" : "C4: классы и DTO в Order API",
+      "elements" : [ {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
         "id" : "8",
         "x" : 0,
         "y" : 0
@@ -410,51 +341,21 @@
         "id" : "10",
         "x" : 0,
         "y" : 0
-      }, {
-        "id" : "11",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "12",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "13",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "14",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "15",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "16",
-        "x" : 0,
-        "y" : 0
       } ],
       "externalContainerBoundariesVisible" : false,
-      "key" : "Components-API",
+      "key" : "Code-API",
       "name" : "Component View: Система заказов - Order API",
-      "order" : 3,
+      "order" : 4,
       "relationships" : [ {
-        "id" : "29"
+        "id" : "12"
       }, {
-        "id" : "30"
+        "id" : "13"
       }, {
-        "id" : "31"
+        "id" : "14"
       }, {
-        "id" : "32"
+        "id" : "15"
       }, {
-        "id" : "33"
-      }, {
-        "id" : "34"
-      }, {
-        "id" : "35"
-      }, {
-        "id" : "36"
+        "id" : "16"
       } ]
     } ],
     "configuration" : {
@@ -471,9 +372,6 @@
           "color" : "#ffffff",
           "tag" : "External"
         }, {
-          "shape" : "Pipe",
-          "tag" : "Message Broker"
-        }, {
           "shape" : "Person",
           "tag" : "Person"
         } ]
@@ -488,25 +386,17 @@
         "rankSeparation" : 100,
         "vertices" : true
       },
-      "description" : "Контейнеры: Система заказов",
+      "description" : "C2: только внутренности Системы заказов",
       "elements" : [ {
-        "id" : "6",
+        "id" : "3",
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "7",
+        "id" : "4",
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "14",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "15",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "16",
+        "id" : "10",
         "x" : 0,
         "y" : 0
       } ],
@@ -515,13 +405,9 @@
       "name" : "Container View: Система заказов",
       "order" : 2,
       "relationships" : [ {
+        "id" : "11"
+      }, {
         "id" : "17"
-      }, {
-        "id" : "18"
-      }, {
-        "id" : "19"
-      }, {
-        "id" : "20"
       } ],
       "softwareSystemId" : "1"
     } ],
@@ -533,7 +419,7 @@
         "rankSeparation" : 100,
         "vertices" : true
       },
-      "description" : "Диаграмма контекста: Система заказов",
+      "description" : "C1: кто с кем на периметре",
       "elements" : [ {
         "id" : "1",
         "x" : 0,
@@ -543,23 +429,7 @@
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "3",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "4",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "5",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "41",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "42",
+        "id" : "18",
         "x" : 0,
         "y" : 0
       } ],
@@ -568,17 +438,9 @@
       "name" : "System Context View: Система заказов",
       "order" : 1,
       "relationships" : [ {
+        "id" : "20"
+      }, {
         "id" : "22"
-      }, {
-        "id" : "24"
-      }, {
-        "id" : "26"
-      }, {
-        "id" : "28"
-      }, {
-        "id" : "44"
-      }, {
-        "id" : "46"
       } ],
       "softwareSystemId" : "1"
     } ]

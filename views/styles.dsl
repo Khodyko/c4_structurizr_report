@@ -12,7 +12,4 @@ styles {
     element "Database" {
         shape Cylinder
     }
-    element "Message Broker" {
-        shape Pipe
-    }
 }
