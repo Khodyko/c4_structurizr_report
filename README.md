@@ -84,3 +84,4 @@ docker run --rm --user "$(id -u):$(id -g)" \
 - [talk-detailed.md](docs/talk-detailed.md) — поинты по блокам
 - [talk-slides.md](docs/talk-slides.md) — слайды
 - [presentation-style.md](docs/presentation-style.md) — фоны, шрифты, цвета, правила вёрстки
+- [presentation-image-generation.md](docs/presentation-image-generation.md) — правила GenerateImage (тип A/B, палитра, промпты)

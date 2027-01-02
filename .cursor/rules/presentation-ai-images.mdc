@@ -6,7 +6,8 @@ alwaysApply: false
 
 # Визуальные артефакты (без Python)
 
-Цвета, шрифты и вёрстка слайдов в Google Slides: [presentation-slides.mdc](presentation-slides.mdc), [docs/presentation-style.md](../../docs/presentation-style.md).
+Цвета, шрифты и вёрстка слайдов в Google Slides: [presentation-slides.mdc](presentation-slides.mdc), [docs/presentation-style.md](../../docs/presentation-style.md).  
+Правила генерации иллюстраций: [docs/presentation-image-generation.md](../../docs/presentation-image-generation.md).
 
 В этом проекте **не рендерим** картинки, схемы и слайды через Python (Pillow, matplotlib, собственные `scripts/*.py` и т.п.). Не добавлять виртуальные окружения `.venv` под генерацию графики.
 
