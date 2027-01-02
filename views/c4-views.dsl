@@ -7,6 +7,7 @@ systemContext orders "SystemContext" "C1: кто с кем на периметр
 }
 
 container orders "Containers" "C2: только внутренности Системы заказов" {
+    //include *
     include orders.web orders.api orders.db
     exclude payments
     exclude customer
